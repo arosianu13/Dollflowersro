@@ -1,0 +1,63 @@
+---
+import { getCollection } from 'astro:content';
+
+// Sesiunile vizibile cu data de azi sau din viitor, în ordine cronologică.
+// Filtrarea se face la build; un rebuild periodic ține lista la zi.
+const azi = new Date();
+azi.setHours(0, 0, 0, 0);
+
+const sesiuni = (await getCollection('sesiuni'))
+  .filter((s) => s.data.vizibil && s.data.data >= azi)
+  .sort((a, b) => a.data.data.getTime() - b.data.data.getTime());
+
+const fmtData = (d: Date) => {
+  const text = new Intl.DateTimeFormat('ro-RO', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    timeZone: 'Europe/Bucharest',
+  }).format(d);
+  // „duminică, 22 martie” -> „Duminică, 22 martie”
+  return text.charAt(0).toUpperCase() + text.slice(1);
+};
+
+const FALLBACK =
+  'Momentan nu avem ateliere programate, dar pregătim ceva! Scrie-ne sau urmărește-ne pe Instagram ca să afli prima dată când anunțăm următorul atelier. :)';
+---
+<div class="kb-row-layout-wrap kb-row-layout-id604_7968de-a2 alignnone kt-row-has-bg wp-block-kadence-rowlayout"><div class="kt-row-column-wrap kt-has-2-columns kt-row-layout-equal kt-tab-layout-right-golden kt-mobile-layout-row kt-row-valign-top kb-theme-content-width">
+
+<div class="wp-block-kadence-column kadence-column604_5347ae-cd kvs-sm-false inner-column-1"><div class="kt-inside-inner-col"></div></div>
+
+<div class="wp-block-kadence-column kadence-column604_c9efda-42 inner-column-2"><div class="kt-inside-inner-col">
+<h6 class="kt-adv-heading604_ea0a53-c3 wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading604_ea0a53-c3">grăbiți-vă!</h6>
+
+<h2 class="kt-adv-heading604_83b5bf-a8 wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading604_83b5bf-a8">eee&#8230;nici chiar așa! dar facem și ateliere, da!</h2>
+
+<p class="kt-adv-heading604_90f631-d4 wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading604_90f631-d4">O să vă placă maxim să vă faceți păpușica voastră. Da, voi singuri&#8230;mă rog, cu noi pe post de &#8220;șefe de trib&#8221;. :)) </p>
+
+<p class="kt-adv-heading604_8aa839-a3 wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading604_8aa839-a3">În plus, facem ateliere în locuri tare mișto, iar dacă vrei să faci cadou cuiva drag o astfel de experiență, ești la un <a href="/giftcard/">click</a> distanță :).</p>
+
+<div class="wp-block-kadence-infobox kt-info-box604_312e96-dd"><div class="kt-blocks-info-box-link-wrap kt-blocks-info-box-media-align-left kt-info-halign-center kb-info-box-vertical-media-align-top"><div class="kt-blocks-info-box-media-container"><div class="kt-blocks-info-box-media kt-info-media-animate-none"><div class="kadence-info-box-icon-container kt-info-icon-animate-none"><div class="kadence-info-box-icon-inner-container"><span class="kb-svg-icon-wrap kb-svg-icon-fas_calendar-plus kt-info-svg-icon"><svg viewBox="0 0 448 512"  fill="currentColor" xmlns="http://www.w3.org/2000/svg"  aria-hidden="true"><path d="M436 160H12c-6.6 0-12-5.4-12-12v-36c0-26.5 21.5-48 48-48h48V12c0-6.6 5.4-12 12-12h40c6.6 0 12 5.4 12 12v52h128V12c0-6.6 5.4-12 12-12h40c6.6 0 12 5.4 12 12v52h48c26.5 0 48 21.5 48 48v36c0 6.6-5.4 12-12 12zM12 192h424c6.6 0 12 5.4 12 12v260c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V204c0-6.6 5.4-12 12-12zm316 140c0-6.6-5.4-12-12-12h-60v-60c0-6.6-5.4-12-12-12h-40c-6.6 0-12 5.4-12 12v60h-60c-6.6 0-12 5.4-12 12v40c0 6.6 5.4 12 12 12h60v60c0 6.6 5.4 12 12 12h40c6.6 0 12-5.4 12-12v-60h60c6.6 0 12-5.4 12-12v-40z"/></svg></span></div></div></div></div><div class="kt-infobox-textcontent"><h5 class="kt-blocks-info-box-title">Următoarele ateliere:<br /><br />{
+  sesiuni.length > 0
+    ? sesiuni.map((s, i) => (
+        <Fragment>
+          {i > 0 && <Fragment><br /><br /></Fragment>}
+          {s.data.titlu}
+          {(s.data.descriere ?? '')
+            .split('\n')
+            .filter(Boolean)
+            .map((linie) => (
+              <Fragment><br />{linie}</Fragment>
+            ))}
+          <br />{fmtData(s.data.data)}
+          <br />{s.data.locatie}
+          <br />{s.data.interval}
+        </Fragment>
+      ))
+    : FALLBACK
+}</h5></div></div></div>
+
+<div class="wp-block-kadence-advancedbtn kb-buttons-wrap kb-btns604_99062e-30"><a class="kb-button kt-button button kb-btn604_ead635-f4 kt-btn-size-standard kt-btn-width-type-auto kb-btn-global-inherit kt-btn-has-text-true kt-btn-has-svg-false wp-block-button__link wp-block-kadence-singlebtn" href="/membership/"><span class="kt-btn-inner-text">inscrie-te aici</span></a></div>
+</div></div>
+
+</div></div>
