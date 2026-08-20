@@ -1,0 +1,73 @@
+# Configurare Decap CMS (git-based).
+# Local: ruleaza `npx decap-server` in paralel cu `npm run dev`, apoi deschide /admin.
+# Productie: schimba backend-ul pe repo-ul GitHub real inainte de lansare.
+backend:
+  name: github
+  repo: SETEAZA/dollflowersro # TODO: user/repo real la publicare
+  branch: main
+
+local_backend: true
+
+locale: ro
+site_url: https://dollflowers.ro
+media_folder: public/uploads/cms
+public_folder: /uploads/cms
+
+collections:
+  - name: produse
+    label: Produse
+    label_singular: Produs
+    folder: src/content/produse
+    extension: md
+    create: true
+    slug: '{{slug}}'
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Titlu, widget: string }
+      - { name: date, label: Data publicării, widget: datetime }
+      - name: categories
+        label: Categorii
+        widget: select
+        multiple: true
+        min: 1
+        options:
+          - { value: brose, label: Broșe }
+          - { value: cercei, label: Cercei }
+          - { value: coliere, label: Coliere }
+          - { value: brelocuri, label: Brelocuri }
+          - { value: papusi-personalizate, label: Păpuși personalizate }
+          - { value: coronite-pentru-usa, label: Coronițe pentru ușa }
+          - { value: decoratiuni-craciun, label: Decorațiuni Crăciun }
+      - { name: cover, label: Imagine principală, widget: image }
+      - { name: body, label: Conținut, widget: markdown }
+
+  - name: ateliere
+    label: Ateliere (descrieri)
+    label_singular: Atelier
+    folder: src/content/ateliere
+    extension: md
+    create: true
+    slug: '{{slug}}'
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Titlu, widget: string }
+      - { name: date, label: Data publicării, widget: datetime }
+      - { name: cover, label: Imagine principală, widget: image }
+      - { name: body, label: Conținut, widget: markdown }
+
+  - name: sesiuni
+    label: 'Sesiuni programate (homepage: Următoarele ateliere)'
+    label_singular: Sesiune
+    folder: src/content/sesiuni
+    extension: md
+    create: true
+    slug: '{{fields.data}}-{{slug}}'
+    summary: '{{titlu}} — {{fields.data}}'
+    fields:
+      - { name: titlu, label: Titlu, widget: string }
+      - { name: descriere, label: Descriere, widget: text, required: false }
+      - { name: data, label: Data, widget: datetime, time_format: false, format: 'YYYY-MM-DD' }
+      - { name: locatie, label: Locație, widget: string }
+      - { name: interval, label: Interval orar, widget: string, hint: 'ex: 11.00 – 12.30' }
+      - { name: vizibil, label: Vizibil pe site, widget: boolean, default: true }
+      - { name: body, label: ' ', widget: hidden, default: '' }
