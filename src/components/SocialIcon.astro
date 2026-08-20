@@ -1,0 +1,21 @@
+---
+import { ICONS } from '../data/icons';
+
+interface Props {
+  name: keyof typeof ICONS | string;
+}
+const icon = ICONS[Astro.props.name as string];
+---
+<span class="kadence-svg-iconset"
+  ><svg
+    aria-hidden="true"
+    class={`kadence-svg-icon kadence-${Astro.props.name}-svg`}
+    fill="currentColor"
+    version="1.1"
+    xmlns="http://www.w3.org/2000/svg"
+    width={icon.width}
+    height={icon.height}
+    viewBox={icon.viewBox}
+    ><title>{icon.title}</title><path d={icon.path}></path>
+  </svg></span
+>

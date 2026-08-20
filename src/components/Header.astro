@@ -1,0 +1,85 @@
+---
+import { MENIU, LOGO, SOCIAL } from '../data/nav';
+import SocialIcon from './SocialIcon.astro';
+
+interface Props {
+  current?: string;
+}
+const { current = '/' } = Astro.props;
+const isCurrent = (href: string) => href === current;
+---
+<header id="masthead" class="site-header" role="banner">
+  <div id="main-header" class="site-header-wrap">
+    <div class="site-header-inner-wrap">
+      <div class="site-header-upper-wrap">
+        <div class="site-header-upper-inner-wrap">
+          <div class="site-main-header-wrap site-header-row-container site-header-focus-item site-header-row-layout-standard">
+            <div class="site-header-row-container-inner">
+              <div class="site-container">
+                <div class="site-main-header-inner-wrap site-header-row site-header-row-has-sides site-header-row-no-center">
+                  <div class="site-header-main-section-left site-header-section site-header-section-left">
+                    <div class="site-header-item site-header-focus-item">
+                      <div class="site-branding branding-layout-standard site-brand-logo-only"><a class="brand has-logo-image" href="/" rel="home" aria-label="Dollflowers"><img width="512" height="512" src={LOGO} class="custom-logo" alt="Dollflowers" decoding="async" fetchpriority="high" /></a></div>
+                    </div>
+                    <div class="site-header-item site-header-focus-item site-header-item-main-navigation header-navigation-layout-stretch-false header-navigation-layout-fill-stretch-false">
+                      <nav id="site-navigation" class="main-navigation header-navigation nav--toggle-sub header-navigation-style-standard header-navigation-dropdown-animation-none" role="navigation" aria-label="Primary Navigation">
+                        <div class="primary-menu-container header-menu-container">
+                          <ul id="primary-menu" class="menu">
+                            {MENIU.map((item) => (
+                              <li class:list={['menu-item', { 'menu-item-home': item.href === '/', 'current-menu-item': isCurrent(item.href) }]}>
+                                <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </nav>
+                    </div>
+                  </div>
+                  <div class="site-header-main-section-right site-header-section site-header-section-right">
+                    <div class="site-header-item site-header-focus-item">
+                      <div class="header-social-wrap"><div class="header-social-inner-wrap element-social-inner-wrap social-show-label-false social-style-filled"><a href={SOCIAL.facebook} aria-label="Facebook" target="_blank" rel="noopener noreferrer" class="social-button header-social-item social-link-facebook"><SocialIcon name="facebook" /></a><a href="" aria-label="Twitter" target="_blank" rel="noopener noreferrer" class="social-button header-social-item social-link-twitter"><SocialIcon name="twitter" /></a><a href={SOCIAL.instagram} aria-label="Instagram" target="_blank" rel="noopener noreferrer" class="social-button header-social-item social-link-instagram"><SocialIcon name="instagram" /></a></div></div>
+                    </div>
+                    <div class="site-header-item site-header-focus-item">
+                      <div class="header-button-wrap vs-logged-in-false"><div class="header-button-inner-wrap"><a href="/membership/" target="_self" class="button header-button button-size-custom button-style-filled">Join Now</a></div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="mobile-header" class="site-mobile-header-wrap">
+    <div class="site-header-inner-wrap">
+      <div class="site-header-upper-wrap">
+        <div class="site-header-upper-inner-wrap">
+          <div class="site-main-header-wrap site-header-focus-item site-header-row-layout-standard site-header-row-tablet-layout-default site-header-row-mobile-layout-default">
+            <div class="site-header-row-container-inner">
+              <div class="site-container">
+                <div class="site-main-header-inner-wrap site-header-row site-header-row-has-sides site-header-row-no-center">
+                  <div class="site-header-main-section-left site-header-section site-header-section-left">
+                    <div class="site-header-item site-header-focus-item">
+                      <div class="site-branding mobile-site-branding branding-layout-standard branding-tablet-layout-inherit site-brand-logo-only branding-mobile-layout-inherit"><a class="brand has-logo-image" href="/" rel="home" aria-label="Dollflowers"><img width="512" height="512" src={LOGO} class="custom-logo" alt="Dollflowers" decoding="async" /></a></div>
+                    </div>
+                  </div>
+                  <div class="site-header-main-section-right site-header-section site-header-section-right">
+                    <div class="site-header-item site-header-focus-item site-header-item-navgation-popup-toggle">
+                      <div class="mobile-toggle-open-container">
+                        <button id="mobile-toggle" class="menu-toggle-open drawer-toggle menu-toggle-style-default" aria-label="Open menu" data-toggle-target="#mobile-drawer" data-toggle-body-class="showing-popup-drawer-from-right" aria-expanded="false" data-set-focus=".menu-toggle-close">
+                          <span class="menu-toggle-icon"><SocialIcon name="menu" /></span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

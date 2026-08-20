@@ -1,0 +1,62 @@
+---
+import { SOCIAL } from '../data/nav';
+import SocialIcon from './SocialIcon.astro';
+
+const an = new Date().getFullYear();
+---
+<footer id="colophon" class="site-footer" role="contentinfo">
+  <div class="site-footer-wrap">
+    <div class="site-top-footer-wrap site-footer-row-container site-footer-focus-item site-footer-row-layout-standard site-footer-row-tablet-layout-contained site-footer-row-mobile-layout-default">
+      <div class="site-footer-row-container-inner">
+        <div class="site-container">
+          <div class="site-top-footer-inner-wrap site-footer-row site-footer-row-columns-2 site-footer-row-column-layout-equal site-footer-row-tablet-column-layout-default site-footer-row-mobile-column-layout-row ft-ro-dir-row ft-ro-collapse-normal ft-ro-t-dir-default ft-ro-m-dir-default ft-ro-lstyle-plain">
+            <div class="site-footer-top-section-1 site-footer-section footer-section-inner-items-1">
+              <div class="footer-widget-area widget-area site-footer-focus-item footer-widget1 content-align-left content-tablet-align-center content-mobile-align-default content-valign-default content-tablet-valign-default content-mobile-valign-default">
+                <div class="footer-widget-area-inner site-info-inner">
+                  <section class="widget widget_block"><p><img decoding="async" src="/uploads/2022/09/cropped-2D1E585F-2F83-40E0-8016-3F1FF60974CC.jpeg" style="width:50px;display:inline-block;margin-bottom: -7px;margin-top: -15px;" alt="Dollflowers" /></p>
+                    <h5 style="color:var(--global-palette9);">Papusi personalizate. </h5>
+                    <p>Manufacturat în România.</p></section>
+                </div>
+              </div>
+            </div>
+            <div class="site-footer-top-section-2 site-footer-section footer-section-inner-items-1">
+              <div class="footer-widget-area widget-area site-footer-focus-item footer-widget2 content-align-right content-tablet-align-center content-mobile-align-default content-valign-default content-tablet-valign-default content-mobile-valign-default">
+                <div class="footer-widget-area-inner site-info-inner">
+                  <section class="widget widget_nav_menu"><div class="menu-footer-1-container"><ul class="menu">
+                    <li class="menu-item"><a href="/about/">Despre noi</a></li>
+                    <li class="menu-item"><a href="/contact/">Contact</a></li>
+                    <li class="menu-item"><a href="/contact/">Cum comand</a></li>
+                    <li class="menu-item"><a href="/contact/">Termeni și condiții</a></li>
+                    <li class="menu-item"><a href="/contact/">Livrare și plata</a></li>
+                  </ul></div></section>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="site-bottom-footer-wrap site-footer-row-container site-footer-focus-item site-footer-row-layout-standard site-footer-row-tablet-layout-default site-footer-row-mobile-layout-default">
+      <div class="site-footer-row-container-inner">
+        <div class="site-container">
+          <div class="site-bottom-footer-inner-wrap site-footer-row site-footer-row-columns-2 site-footer-row-column-layout-equal site-footer-row-tablet-column-layout-default site-footer-row-mobile-column-layout-row ft-ro-dir-row ft-ro-collapse-normal ft-ro-t-dir-default ft-ro-m-dir-default ft-ro-lstyle-plain">
+            <div class="site-footer-bottom-section-1 site-footer-section footer-section-inner-items-1">
+              <div class="footer-widget-area site-info site-footer-focus-item content-align-left content-tablet-align-center content-mobile-align-default content-valign-default content-tablet-valign-default content-mobile-valign-default">
+                <div class="footer-widget-area-inner site-info-inner">
+                  <div class="footer-html inner-link-style-normal"><div class="footer-html-inner"><p>&copy; {an} Dollflowers</p></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="site-footer-bottom-section-2 site-footer-section footer-section-inner-items-1">
+              <div class="footer-widget-area widget-area site-footer-focus-item footer-social content-align-right content-tablet-align-center content-mobile-align-default content-valign-middle content-tablet-valign-default content-mobile-valign-default">
+                <div class="footer-widget-area-inner footer-social-inner">
+                  <div class="footer-social-wrap"><div class="footer-social-inner-wrap element-social-inner-wrap social-show-label-false social-style-filled"><a href={SOCIAL.facebook} aria-label="Facebook" target="_blank" rel="noopener noreferrer" class="social-button footer-social-item social-link-facebook"><SocialIcon name="facebook" /></a><a href={SOCIAL.instagram} aria-label="Instagram" target="_blank" rel="noopener noreferrer" class="social-button footer-social-item social-link-instagram"><SocialIcon name="instagram" /></a><a href={SOCIAL.youtube} aria-label="YouTube" target="_blank" rel="noopener noreferrer" class="social-button footer-social-item social-link-youtube"><SocialIcon name="youtube" /></a><a href={SOCIAL.tiktok} aria-label="TikTok" target="_blank" rel="noopener noreferrer" class="social-button footer-social-item social-link-tiktok"><SocialIcon name="tiktok" /></a></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

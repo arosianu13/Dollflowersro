@@ -1,0 +1,64 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MobileDrawer from '../components/MobileDrawer.astro';
+
+// Ordinea importurilor reproduce ordinea stylesheet-urilor din site-ul original.
+import '../styles/kadence/global.min.css';
+import '../styles/kadence/header.min.css';
+import '../styles/kadence/content.min.css';
+import '../styles/kadence/footer.min.css';
+import '../styles/kadence/style-blocks-rowlayout.css';
+import '../styles/kadence/style-blocks-column.css';
+import '../styles/kadence/style-blocks-image.css';
+import '../styles/kadence/style-blocks-infobox.css';
+import '../styles/kadence/style-blocks-iconlist.css';
+import '../styles/kadence/style-blocks-advancedbtn.css';
+import '../styles/kadence/style-blocks-spacer.css';
+import '../styles/kadence/kadence-inline.css';
+import '../styles/kadence/kadence-blocks-home.css';
+import '../styles/kadence/kadence-custom.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  bodyClass?: string;
+  current?: string; // path-ul curent, pentru starea activă din meniu
+}
+
+const {
+  title,
+  description = 'Păpuși handmade, broșe și cadouri unicat, manufacturate în România.',
+  bodyClass = '',
+  current = Astro.url.pathname,
+} = Astro.props;
+---
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/uploads/2022/09/cropped-cropped-2D1E585F-2F83-40E0-8016-3F1FF60974CC.jpeg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css?family=Overpass:regular,700,500%7CDM%20Sans:500,700,regular%7CMrs%20Saint%20Delafield:regular&display=swap"
+    />
+  </head>
+  <body class:list={['wp-custom-logo wp-theme-kadence footer-on-bottom animate-body-popup hide-focus-outline link-style-standard', bodyClass]}>
+    <div id="wrapper" class="site wp-site-blocks">
+      <div id="inner-wrap" class="wrap hfeed kt-clear">
+        <Header current={current} />
+        <main id="main" class="site-main" role="main">
+          <slot />
+        </main>
+        <Footer />
+      </div>
+    </div>
+    <MobileDrawer current={current} />
+    <script src="/js/kadence-navigation.min.js" is:inline></script>
+  </body>
+</html>

@@ -1,0 +1,34 @@
+---
+import { MENIU } from '../data/nav';
+
+interface Props {
+  current?: string;
+}
+const { current = '/' } = Astro.props;
+---
+<div id="mobile-drawer" class="popup-drawer popup-drawer-layout-sidepanel popup-drawer-animation-fade popup-drawer-side-right" data-drawer-target-string="#mobile-drawer">
+  <div class="drawer-overlay" data-drawer-target-string="#mobile-drawer"></div>
+  <div class="drawer-inner">
+    <div class="drawer-header">
+      <button class="menu-toggle-close drawer-toggle" aria-label="Close menu" data-toggle-target="#mobile-drawer" data-toggle-body-class="showing-popup-drawer-from-right" aria-expanded="false" data-set-focus=".menu-toggle-open">
+        <span class="toggle-close-bar"></span>
+        <span class="toggle-close-bar"></span>
+      </button>
+    </div>
+    <div class="drawer-content mobile-drawer-content content-align-left content-valign-top">
+      <div class="site-header-item site-header-focus-item site-header-item-mobile-navigation mobile-navigation-layout-stretch-false">
+        <nav id="mobile-site-navigation" class="mobile-navigation drawer-navigation drawer-navigation-parent-toggle-false" role="navigation" aria-label="Primary Mobile Navigation">
+          <div class="mobile-menu-container drawer-menu-container">
+            <ul id="mobile-menu" class="menu has-collapse-sub-nav">
+              {MENIU.map((item) => (
+                <li class:list={['menu-item', { 'menu-item-home': item.href === '/', 'current-menu-item': item.href === current }]}>
+                  <a href={item.href} aria-current={item.href === current ? 'page' : undefined}>{item.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </div>
+</div>

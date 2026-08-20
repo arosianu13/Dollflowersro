@@ -1,0 +1,210 @@
+    <div kb-row-layout-wrap alignnone has-theme-palette8-background-color kt-row-has-bg wp-block-kadence-rowlayout>
+        <svg class=>
+      <div kt-row-column-wrap kt-has-2-columns kt-row-layout-equal kt-tab-layout-row kt-mobile-layout-row kt-row-valign-m>
+        <div wp-block-kadence-column>
+            <h2 kt-adv-heading604_76bedc-a0 wp-block-kadence-advancedheading has-theme-palette-7-color has-text-color>
+              · Dollflowers
+            <h2 kt-adv-heading604_207e2f-4f wp-block-kadence-advancedheading>
+              · Handmade dolls
+            <p kt-adv-heading604_d5999c-7b wp-block-kadence-advancedheading>
+              · Bună! Suntem Andreea și Eli, prietene de-o viață. Facem păpuși personalizate, br
+              <a >
+              <a kb-button kt-button button kb-btn604_cfb691-51 kt-btn-size-standard kt-btn-width-type-auto kb-btn-global-inher>
+                  · vezi colectia
+        <div wp-block-kadence-column>
+              <figure alignright size-full kb-image-is-ratio-size>
+                  <img img_4332.jpg>
+            <div kb-row-layout-wrap alignnone wp-block-kadence-rowlayout>
+              <div kt-row-column-wrap kt-has-2-columns kt-row-layout-left-golden kt-tab-layout-inherit kt-mobile-layout-row kt-ro>
+                <div wp-block-kadence-column>
+                    <h6 kt-adv-heading604_772467-15 wp-block-kadence-advancedheading>
+                      · forta de munca
+                    <h3 kt-adv-heading604_85de6c-41 wp-block-kadence-advancedheading>
+                      · Andreea & Eli
+                    <p kt-adv-heading604_c7b8de-06 wp-block-kadence-advancedheading>
+                      · Aka…creatoarele
+                <div wp-block-kadence-column kvs-sm-false>
+    <div kb-row-layout-wrap alignnone wp-block-kadence-rowlayout>
+      <div kt-row-column-wrap kt-has-2-columns kt-row-layout-equal kt-tab-layout-row kt-mobile-layout-row kt-row-valign-m>
+        <div wp-block-kadence-column>
+            <h2 kt-adv-heading604_9576d7-98 wp-block-kadence-advancedheading has-theme-palette-7-color has-text-color>
+              · despre
+            <h2 kt-adv-heading604_d96618-57 wp-block-kadence-advancedheading>
+              · papusi personalizate si cadouri unicat
+            <h5 kt-adv-heading604_cc3f31-49 wp-block-kadence-advancedheading>
+                  · Fie ca alegi o păpușa #depusinpiept sau o păpușa din lemn care sa șadă mândră pe
+            <p kt-adv-heading604_6fb6ec-5f wp-block-kadence-advancedheading>
+              <a >
+                <li wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-604_ef162c-37 kt-svg-icon-list-styl>
+                    <svg class=>
+                      · Lucrat de mână
+                <li wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-604_6f7b65-23 kt-svg-icon-list-styl>
+                    <svg class=>
+                      · Cadouri unicat
+                <li wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-604_b57dcf-d6 kt-svg-icon-list-styl>
+                    <svg class=>
+                      · Păpuși personalizate
+        <div wp-block-kadence-column>
+            <div kb-row-layout-wrap alignnone wp-block-kadence-rowlayout>
+              <div kt-row-column-wrap kt-has-3-columns kt-row-layout-equal kt-tab-layout-inherit kt-mobile-layout-row kt-row-vali>
+                <div wp-block-kadence-column>
+                      <figure aligncenter size-large>
+                        <img B481273C-67DF-40F7-8E41-DF321655F985.jpeg>
+                            · De pus în piept
+                    <p wp-block-paragraph>
+                    <p kt-adv-heading604_4e6b90-c1 wp-block-kadence-advancedheading has-theme-palette-9-background-color has-backgrou>
+                        · De pus în piept
+                      <figure aligncenter size-large>
+                        <img img_4424.jpg>
+                            · Cadoul perfect
+                    <p wp-block-paragraph>
+                    <p kt-adv-heading604_29363e-55 wp-block-kadence-advancedheading has-theme-palette-9-background-color has-backgrou>
+                      · Cadoul perfect
+                <div wp-block-kadence-column>
+                      <figure aligncenter size-large>
+                        <img img_4421.jpg>
+                            · Papusi din lemn
+                    <p wp-block-paragraph>
+                    <p kt-adv-heading604_3dda0a-90 wp-block-kadence-advancedheading has-theme-palette-9-background-color has-backgrou>
+                      · Papusi din lemn
+                      <figure aligncenter size-large>
+                        <img img_4420.jpg>
+                            · Cadoul perfect
+                    <p wp-block-paragraph>
+                    <p kt-adv-heading604_0574b2-5a wp-block-kadence-advancedheading has-theme-palette-9-background-color has-backgrou>
+                      · Pentru el
+                <div wp-block-kadence-column>
+                      <figure aligncenter size-large>
+                        <img img_4422.jpg>
+                            · Brose personalizate
+                    <p wp-block-paragraph>
+                    <p kt-adv-heading604_14a8bf-00 wp-block-kadence-advancedheading has-theme-palette-9-background-color has-backgrou>
+                      · Brose personalizate
+                      <figure aligncenter size-large>
+                        <img img_4416.jpg>
+                            · Miniaturi personalizate
+                    <p wp-block-paragraph>
+                    <p kt-adv-heading604_7a2e57-62 wp-block-kadence-advancedheading has-theme-palette-9-background-color has-backgrou>
+                      · Miniaturi personalizate
+    <div kb-row-layout-wrap alignnone has-theme-palette8-background-color kt-row-has-bg wp-block-kadence-rowlayout>
+      <div kt-row-column-wrap kt-has-1-columns kt-row-layout-equal kt-tab-layout-inherit kt-mobile-layout-row kt-row-vali>
+        <div wp-block-kadence-column>
+            <h2 kt-adv-heading604_6e394f-41 wp-block-kadence-advancedheading has-theme-palette-7-color has-text-color>
+              · decoratiuni
+            <h2 kt-adv-heading604_47012d-cc wp-block-kadence-advancedheading>
+              · pentru Craciun, Paste si alte ocazii speciale
+            <div kb-row-layout-wrap alignnone wp-block-kadence-rowlayout>
+              <div kt-row-column-wrap kt-has-3-columns kt-row-layout-equal kt-tab-layout-last-row kt-mobile-layout-row kt-row-val>
+                <div wp-block-kadence-column>
+                    <figure wp-block-kadence-image kb-image604_a67282-f9 size-large kb-image-is-ratio-size>
+                        <img afb68b1e-d3d5-4341-8ab1-d929b58cf8c6.jpg>
+                    <div kb-row-layout-wrap alignnone wp-block-kadence-rowlayout>
+                      <div kt-row-column-wrap kt-has-2-columns kt-row-layout-left-golden kt-tab-layout-inherit kt-mobile-layout-row kt-ro>
+                        <div wp-block-kadence-column>
+                            <h4 kt-adv-heading604_29fc56-bf wp-block-kadence-advancedheading>
+                              · Decorațiuni pentru Sărbători
+                            <p kt-adv-heading604_a863c2-e0 wp-block-kadence-advancedheading>
+                              · Că vine Crăciunul, Paștele, dar mai ales…Crăciunul :)), stați fără griji, avem d
+                              <a >
+                              <a kb-button kt-button button kb-btn604_0459c0-45 kt-btn-size-standard kt-btn-width-type-auto kb-btn-global-inher>
+                                  · citește aici
+                                  <svg class=>
+                        <div wp-block-kadence-column>
+                <div wp-block-kadence-column>
+                    <figure wp-block-kadence-image kb-image604_999373-20 size-full kb-image-is-ratio-size>
+                        <img img_4391.jpg>
+                    <div kb-row-layout-wrap alignnone wp-block-kadence-rowlayout>
+                      <div kt-row-column-wrap kt-has-2-columns kt-row-layout-left-golden kt-tab-layout-inherit kt-mobile-layout-row kt-ro>
+                        <div wp-block-kadence-column>
+                            <h4 kt-adv-heading604_83afee-5e wp-block-kadence-advancedheading>
+                              · Păpuși personalizate
+                            <p kt-adv-heading604_b26dd1-6e wp-block-kadence-advancedheading>
+                              · Numa’ bune de pus pe tort! Da, da, ați citit bine. Pe ăla de nuntă sau pe ăla an
+                              <a >
+                              <a kb-button kt-button button kb-btn604_f57526-76 kt-btn-size-standard kt-btn-width-type-auto kb-btn-global-inher>
+                                  · citește aici
+                                  <svg class=>
+                        <div wp-block-kadence-column>
+                <div wp-block-kadence-column>
+                    <h5 kt-adv-heading604_0928f8-cf wp-block-kadence-advancedheading>
+                      · Zile speciale
+                    <p kt-adv-heading604_7b422b-ec wp-block-kadence-advancedheading>
+                      · Alea ne plac cel mai mult! Crăciunul, Paștele, venirea primăverii și toate zilel
+                      <a >
+                      <a kb-button kt-button button kb-btn604_be35af-ac kt-btn-size-standard kt-btn-width-type-auto kb-btn-global-inher>
+                          · vezi colectia
+    <div kb-row-layout-wrap alignnone wp-block-kadence-rowlayout>
+      <div kt-row-column-wrap kt-has-2-columns kt-row-layout-equal kt-tab-layout-row kt-mobile-layout-row kt-row-valign-m>
+        <div wp-block-kadence-column>
+            <h2 kt-adv-heading604_8f4530-5e wp-block-kadence-advancedheading has-theme-palette-7-color has-text-color>
+              · clienti
+            <h2 kt-adv-heading604_8af36f-93 wp-block-kadence-advancedheading>
+              · fericiti
+            <p kt-adv-heading604_db36c1-41 wp-block-kadence-advancedheading>
+              · Toți! Ca altfel nu s-ar sti și nu s-ar pomeni.
+            <div kb-row-layout-wrap alignnone wp-block-kadence-rowlayout>
+              <div kt-row-column-wrap kt-has-3-columns kt-row-layout-equal kt-tab-layout-inherit kt-mobile-layout-row kt-row-vali>
+                <div wp-block-kadence-column>
+                    <h2 kt-adv-heading604_91b51f-fb underline wp-block-kadence-advancedheading>
+                    <p kt-adv-heading604_a160c4-3e wp-block-kadence-advancedheading>
+                      · Zuze creatoare
+                <div wp-block-kadence-column>
+                    <h2 kt-adv-heading604_c2c972-b0 underline wp-block-kadence-advancedheading>
+                      · 600+
+                    <p kt-adv-heading604_388d62-a0 wp-block-kadence-advancedheading>
+                      · Clienti fericiti
+                <div wp-block-kadence-column>
+                    <h2 kt-adv-heading604_0b728f-5b underline wp-block-kadence-advancedheading>
+                      · 25+
+                    <p kt-adv-heading604_fdca02-d2 wp-block-kadence-advancedheading>
+                      · Ateliere
+        <div wp-block-kadence-column>
+            <div kb-row-layout-wrap alignnone wp-block-kadence-rowlayout>
+              <div kt-row-column-wrap kt-has-1-columns kt-row-layout-equal kt-tab-layout-inherit kt-mobile-layout-row kt-row-vali>
+                <div wp-block-kadence-column>
+                    <figure wp-block-kadence-image kb-image604_f10b37-ad size-large>
+                      <img img_4333.jpg>
+    <div kb-row-layout-wrap alignnone has-theme-palette8-background-color kt-row-has-bg wp-block-kadence-rowlayout>
+      <div kt-row-column-wrap kt-has-3-columns kt-row-layout-equal kt-tab-layout-row kt-mobile-layout-row kt-row-valign-t>
+        <div wp-block-kadence-column>
+                  <h4 kt-blocks-info-box-title>
+                    · Alege păpușica favorita.
+                  <p kt-blocks-info-box-text>
+                    · Poate e o broșă de oferit sau o păpușica de lemn numa’ buna de păstrat pe birou 
+        <div wp-block-kadence-column>
+                  <h4 kt-blocks-info-box-title>
+                    · Spune-ne cum vrei sa arate.
+                  <p kt-blocks-info-box-text>
+                    · Fățuca rămâne mereu la fel, dar asta nu înseamnă ca nu putem schimba culoarea oc
+        <div wp-block-kadence-column>
+                  <h4 kt-blocks-info-box-title>
+                    · Plasează comanda.
+                  <p kt-blocks-info-box-text>
+                    · Trimitem oriunde în țară. În mod normal, o broșă e manufacturată în maxim o săpt
+    <div kb-row-layout-wrap alignnone kt-row-has-bg wp-block-kadence-rowlayout>
+      <div kt-row-column-wrap kt-has-2-columns kt-row-layout-equal kt-tab-layout-right-golden kt-mobile-layout-row kt-row>
+        <div wp-block-kadence-column kvs-sm-false>
+        <div wp-block-kadence-column>
+            <h6 kt-adv-heading604_ea0a53-c3 wp-block-kadence-advancedheading>
+              · grăbiți-vă!
+            <h2 kt-adv-heading604_83b5bf-a8 wp-block-kadence-advancedheading>
+              · eee…nici chiar așa! dar facem și ateliere, da!
+            <p kt-adv-heading604_90f631-d4 wp-block-kadence-advancedheading>
+              · O să vă placă maxim să vă faceți păpușica voastră. Da, voi singuri…mă rog, cu no
+            <p kt-adv-heading604_8aa839-a3 wp-block-kadence-advancedheading>
+              · În plus, facem ateliere în locuri tare mișto, iar dacă vrei să faci cadou cuiva 
+              <a >
+                · click
+              · distanță :).
+                          <svg class=>
+                  <h5 kt-blocks-info-box-title>
+                    · Următoarele ateliere:
+                        · Ateliere de păpuși-broșă
+                          · Câine sau pisica?
+                            · Duminica, 22 martie
+                              · Mara Mura Floreasca
+                                · 11.00 – 12.30
+                                    · Sucul și prăjitura le dăm noi!
+                                    <a >
+                              <a kb-button kt-button button kb-btn604_ead635-f4 kt-btn-size-standard kt-btn-width-type-auto kb-btn-global-inher>
+                                  · inscrie-te aici
