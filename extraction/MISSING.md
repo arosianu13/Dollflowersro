@@ -14,3 +14,9 @@
 - Toate cele 13 pagini principale + 47 articole + pagina 2 broșe: descărcate cu succes (HTTP 200).
 - 101/102 imagini originale descărcate (vezi 404-ul de mai sus); toate validate ca imagini reale.
 - Serverul respinge cereri fără User-Agent complet de browser (406) — relevant dacă se refac descărcări.
+
+## Actualizare Faza 2 (curățenie demo)
+
+- Șters: articolul demo `day-makeup-look` (html + md) și toate imaginile `assets/2021/10/` (stock Pexels folosite doar de articolul demo).
+- Eliminat din `content/about.md` și `content/contact.md` referința la `141315-eyeshadow-...png` (imagine 404 și pe site-ul live).
+- Heroul paginilor (page/post/archive `entry-hero`) referențiază fundaluri de pe `http://kits.themecy.com/...` (kitul demo al temei). Pe site-ul live acestea NU se încarcă (mixed content http pe https, blocat de browser) — heroul se afișează doar cu fundalul crem `--global-palette8`. Replica va face la fel, fără imagini de fundal în hero.
