@@ -5,52 +5,86 @@ Site de prezentare pentru păpuși handmade — fără magazin, fără login. Li
 
 ## Stack (decis, nu se schimbă)
 
-- **Astro** (v7, output static) — build cu `npm run build`
+- **Astro 7** (output static) — `npm run build` → `dist/`
 - **Decap CMS** la `/admin` (git-based; local: `npx decap-server` + `npm run dev`)
 - **Deploy: Cloudflare Pages** — NU s-a făcut încă; DNS se face manual la final
-- **Formulare** (contact + înscriere ateliere): Formspark sau echivalent, fără backend — încă neimplementat
-- Fără JS de client în afară de strictul necesar (drawer mobil folosește `public/js/kadence-navigation.min.js` al temei)
+- **Formulare**: Formspark (fără backend), JS minimal în `public/js/forms.js`
+- JS de client doar strictul necesar: `public/js/kadence-navigation.min.js` (drawer mobil, din temă), `kt-accordion.min.js` (FAQ contact, din Kadence Blocks), `forms.js`
 
-## Starea proiectului (2026-08-20)
+## Starea proiectului (2026-08-22) — CONSTRUCȚIA E COMPLETĂ, urmează doar publicarea
 
-**Faza 1 (extracție) — completă.** Tot site-ul original e salvat în `extraction/`:
-- `pages/` HTML brut (13 pagini + 47 articole + fragmente header/footer/drawer/home), `pages/css/` tot CSS-ul temei
-- `content/` markdown curat per pagină/articol; `assets/` 89 imagini originale (fără parametrii de resize Jetpack)
-- `DESIGN.md` (fonturi, paletă, tipografie, breakpoints), `NAVIGATION.md` (meniu + mapare articol→categorie), `MISSING.md` (ce lipsește/decizii)
-- Resturile demo Kadence au fost șterse (articolul „day-makeup-look", imaginile Pexels)
+- **Faza 1 (extracție)** — completă, în `extraction/` (HTML brut, CSS, imagini originale, `DESIGN.md`, `NAVIGATION.md`, `MISSING.md`, scripturi `extract_content.py` / `migrate_content.py`).
+- **Faza 2** — homepage, replică fidelă verificată vizual vs. live.
+- **Faza 3** — toate paginile, formulare, SEO de migrare, auto-întreținere, performanță. **62 de pagini** în build: homepage, 8 categorii (+ `/category/brose/page/2/`), 47 articole, about/contact/membership/giftcard, 404; plus `/feed/` și `/category/<slug>/feed/` (RSS), `sitemap-index.xml`, `robots.txt`.
 
-**Faza 2 (Astro) — homepage gata, replică fidelă verificată vizual pe localhost vs. live.**
+### Lighthouse (build de producție, `astro preview`, Chrome for Testing, 2026-08-22)
 
-Construit:
-- Content collections: `produse` (38, frontmatter `categories: []`), `ateliere` (9 descrieri), `sesiuni` (sesiuni programate pentru homepage, câmpuri: titlu/descriere/data/locatie/interval/vizibil), `pagini` (goală încă)
-- `src/layouts/BaseLayout.astro` + Header/Footer/MobileDrawer — markup Kadence 1:1, meniu din `src/data/nav.ts`
-- Homepage (`src/pages/index.astro`) din 6 componente în `src/components/home/`: Hero, Despre, Decoratiuni, Clienti, Pasi, Ateliere — markup-ul original Kadence refolosit ca atare, cu URL-uri locale
-- Secțiunea **Ateliere e dinamică**: afișează sesiunile din colecția `sesiuni` cu `vizibil: true` și data ≥ azi (filtrare la build!), sortate cronologic; fallback când nu e nimic programat
-- Decap CMS configurat în `public/admin/` (backend GitHub cu placeholder `SETEAZA/dollflowersro` — de completat la publicare; `local_backend: true` activ)
+| Pagină | Desktop (Perf/A11y/BP/SEO) | Mobil |
+|---|---|---|
+| Homepage | **100 / 96 / 100 / 100** | 90 / 96 / 100 / 100 |
+| /category/brose/ | **100 / 96 / 100 / 100** | 90 / 96 / 100 / 100 |
+| articol (vrajitoare-de-bucuresti) | **100 / 96 / 100 / 100** | 87 / 96 / 100 / 100 |
+| /contact/ | **100 / 95 / 100 / 100** | 89 / 95 / 100 / 100 |
+
+Ce rămâne sub 100 și de ce: *accessibility* → `color-contrast` (accentul coral `#f78172` pe crem e designul de brand; schimbarea ar strica replica) + pe contact `heading-order` în conținutul paginii; *mobil* → LCP ~3.5s pe 4G simulat (lanț critic HTML → CSS → fonturi; inline-ul CSS și reducerea preload-urilor nu au ajutat, le-am revenit). Rapoartele JSON nu sunt în repo.
+
+## Structura
+
+- `src/layouts/BaseLayout.astro` — `<head>` (meta/canonical/og, favicon, fonturi self-hosted cu preload), structura Kadence `#wrapper > skip-link + Header + #inner-wrap(slot) + Footer`, drawer mobil, `kadenceConfig` + navigation.js
+- `src/layouts/PaginaStatica.astro` — wrapper pentru paginile din blocuri Kadence (fullwidth, fără hero)
+- `src/pages/`: `index.astro`, `about|contact|membership|giftcard.astro`, `404.astro`, `category/[slug]/index.astro`, `category/[slug]/page/[page].astro`, `[year]/[month]/[day]/[slug].astro` (articole), `feed/index.xml.ts`, `category/[slug]/feed/index.xml.ts`
+- `src/components/`: `Header`, `Footer`, `MobileDrawer`, `SocialIcon` (iconițe din `src/data/icons.ts`), `LoopEntry` (card listare), `CategoryPage`, `KbForm` (formulare), `home/*` (6 secțiuni homepage), `pagini/*` (conținutul Kadence al paginilor statice)
+- `src/content/`: `produse/` (38), `ateliere/` (9), `sesiuni/` — schema în `src/content.config.ts`. Corpul articolelor migrate e **HTML-ul original WP** (figure/figcaption), nu markdown — pentru fidelitate; articolele noi din Decap pot fi markdown.
+- `src/lib/articole.ts` — `getArticole()` (produse + ateliere, sortate desc), `pathArticol()` (permalink WP din data UTC + slug), `PE_PAGINA = 10`, helpers
+- `src/data/`: `nav.ts` (meniu, logo, social), `categorii.ts` (taxonomie + descrieri HTML din arhivele WP), `forms.ts` (definițiile formularelor + **ID-uri Formspark PLACEHOLDER**), `icons.ts`
+- `src/styles/kadence/` — CSS-ul temei refolosit ca atare: `global/header/content/footer.min.css`, `theme-global.css` (theming-ul: paletă, tipografie, header/footer), `style-blocks-*.css`, `related-posts.min.css`, `blocks-<pagina>.css` (CSS-ul per-bloc generat de Kadence pentru home/about/contact/membership/giftcard). `src/styles/site.css` = singurele reguli proprii (select-uri, mesaje formular, pinuirea tipografiei pentru heading-urile re-etichetate). `src/styles/fonts.css` = @font-face self-hosted (`public/fonts/`, latin + latin-ext).
+- `integrations/optimize-images.mjs` — la `astro:build:done`: WebP 320–1440px pentru toate imaginile `/uploads` din `dist`, rescrie `<img>` (srcset/sizes pe context, width/height, lazy; prima imagine din `<main>` = LCP: eager + `<link rel=preload>`), rescrie fundalurile CSS/inline. Originalele rămân în `public/uploads/<an>/<lună>/` (aceleași căi ca în WP).
+- `public/`: `_redirects` (Cloudflare: rewrite feed-uri + 301-uri), `robots.txt`, `admin/` (Decap), `js/`, `fonts/`, favicon-uri generate din logo
+- `.github/workflows/rebuild-zilnic.yml` — cron zilnic 03:15 UTC → POST la deploy hook-ul Cloudflare (secret `CLOUDFLARE_DEPLOY_HOOK_URL`), ca sesiunile expirate să dispară fără commit
+
+## URL-uri: paritate cu site-ul vechi
+
+Verificat unu-la-unu cu `extraction/`: toate cele 52 de URL-uri canonice (13 pagini + 47 articole + paginarea broșe... inclusiv `/category/brose/page/2/`) există identic. `trailingSlash: 'always'`.
+
+**URL-uri WP care NU mai există ca atare** (tratate în `public/_redirects`, de verificat după deploy):
+- `/<an>/<lună>/<zi>/<slug>/feed/` (feed-uri de comentarii per articol) → 301 `/feed/`
+- `/comments/feed/` → 301 `/feed/`
+- `/register/` (WP membership) → 301 `/membership/`; `/author/dollmaker/` → 301 `/`; `/wp-login.php`, `/wp-admin/*` → 301 `/`
+- `/2021/10/19/day-makeup-look/` (articol demo al temei, șters) → 301 `/`
+- `/feed/` și `/category/<slug>/feed/` sunt generate ca `index.xml` și servite prin rewrite 200 din `_redirects`
+- Nereplicate: `/wp-json/*`, oEmbed, `?s=` (căutare), comentariile WP („Leave a Reply” — nu existau comentarii), „related posts” Jetpack, caruselul Splide „Similar Posts” (acum grilă statică de 3).
+
+## Placeholder-e care așteaptă valori reale (înainte de lansare)
+
+1. **Formspark** — `src/data/forms.ts`: `FORMSPARK_ID_CONTACT`, `FORMSPARK_ID_INSCRIERE`, `FORMSPARK_ID_GIFTCARD` → ID-urile din dashboard. Până atunci formularele afișează mesajul de eroare la trimitere. Honeypot: câmpul `_honeypot` (suportat nativ de Formspark). Subiectul emailului se setează din `_email.subject`.
+2. **Decap / GitHub** — `public/admin/config.yml`: `repo: SETEAZA/dollflowersro` → repo-ul real; pe Cloudflare Pages e nevoie de un OAuth proxy pentru backend-ul GitHub (ex. un Worker `decap-oauth`) sau de trecerea la alt backend. `local_backend: true` trebuie scos/ignorat în producție.
+3. **Deploy hook** — secretul GitHub `CLOUDFLARE_DEPLOY_HOOK_URL` (vezi comentariul din workflow).
 
 ## Decizii luate
 
-- **CSS-ul original Kadence e refolosit ca atare** în `src/styles/kadence/` (global/header/footer/content + style-blocks-* + `kadence-inline.css` = theming-ul, `kadence-blocks-home.css` = stilurile per-bloc ale homepage-ului). Fidelitate > CSS „curat". URL-urile rescrise la `/uploads/`.
-- Imaginile stau în `public/uploads/<an>/<lună>/` (aceleași căi relative ca în WordPress); markdown-ul le referențiază ca `/uploads/...`.
-- Fundalurile hero de pe `kits.themecy.com` (kit demo) NU se replică: pe site-ul live sunt blocate ca mixed content, deci heroul real e doar crem (`--global-palette8`).
-- Butonul „Join Now" din header ducea la `/register/` (rest de WP membership) → acum duce la `/membership/`.
-- Legendele dublate sub imaginile din galeria „despre" (pill alb + figcaption vizibil în spate) există și pe site-ul live — replicate intenționat.
-- `vite.css.lightningcss.errorRecovery: true` în `astro.config.mjs` — CSS-ul Kadence are hack-uri IE (`*zoom`) care altfel pică build-ul.
-- Sortarea listărilor: după `date` desc (datetime complet din WP, păstrat în frontmatter).
-- Emoji-urile WP (imagini s.w.org) au fost convertite la caractere unicode.
+- CSS-ul original Kadence refolosit ca atare; fidelitate > CSS „curat". IE hack-urile (`*zoom`) scoase din fișiere; `lightningcss.errorRecovery` rămâne activ ca plasă.
+- Fundalurile hero de pe `kits.themecy.com` NU se replică (pe live sunt blocate ca mixed content → crem); imaginile nu mai sunt accesibile (302 către kadencewp.com, 2026-08-22).
+- Heroul articolelor are ca fundal `cover` cu overlay semi-transparent (ca pe live); listările folosesc `cover` la ratio 2:3.
+- „Join Now" → `/membership/` (era `/register/`). Nota din descrierea sesiunii apare sub titlu (aprobat).
+- Heading-uri re-etichetate pentru ordine semantică (h6/h5/h4 „eyebrow” → p/h3/h4, footer h5 → p) cu tipografia originală pinuită prin clase; verificat programatic 0 diferențe de layout pe 264 de elemente.
+- Formularul de înscriere: nume, email, telefon, atelierul dorit (select cu sesiunile viitoare din `sesiuni` + „alt atelier"), nr. locuri, + adresa (opțional, pentru factură — textul paginii o cere) și mesaj (opțional). Contact/giftcard păstrează câmpurile și textele originale.
+- Meta description: originalul nu avea; generate din descrierea categoriei / excerpt / începutul articolului, iar pentru paginile statice scrise de mână. `<title>` identic cu originalul (`metaTitle` în frontmatter).
+- Datele articolelor rămân în engleză („October 6, 2024", „By Andreea", „Similar Posts", „click me now") — așa sunt pe live.
+- Pagina giftcard are `no-footer` (ca pe live: fără footer).
+- Emoji-urile WP (imagini s.w.org) → caractere unicode. Linkurile `atelier@dollflowers.ro` din articole → `mailto:`.
 
-## Ce urmează (în ordine)
+## Pași de publicare (manual, nu e treaba agentului să facă deploy/DNS)
 
-1. **Pagini de categorie** (`/category/<slug>/` din taxonomia `categories`, listare cu featured `cover`, ratio 2:3, paginare la 10/pagină ca în WP) + pagini articol individual. Referință markup: `extraction/pages/category_brose.html`, articolele din `extraction/pages/articles/`.
-2. **Pagini statice**: about (conține și politica GDPR + cookies!), contact, membership (înscriere ateliere), giftcard — de migrat din `extraction/content/*.md` în colecția `pagini`, cu hero-ul de pagină (crem, `entry-hero`).
-3. **Formulare** contact + înscriere (Formspark), inclusiv formularul de pe membership.
-4. Decap: completat repo-ul GitHub real în `public/admin/config.yml`; pe Cloudflare Pages e nevoie de OAuth proxy pentru GitHub (de rezolvat la deploy).
-5. Deploy Cloudflare Pages (manual, la final; nu atinge DNS).
-6. De reținut: filtrarea sesiunilor pe dată se face la build — e nevoie de un rebuild programat (cron în Cloudflare) ca sesiunile trecute să dispară fără commit.
+1. Push pe GitHub; completează placeholder-ele de mai sus.
+2. Cloudflare Pages: build `npm run build`, output `dist`, Node ≥ 22 (vezi `engines`). `_redirects` e preluat automat.
+3. Creează deploy hook + secretul GitHub; rulează manual workflow-ul o dată (workflow_dispatch).
+4. Testează formularele cu ID-uri reale, redirect-urile din `_redirects`, `/admin` (OAuth).
+5. DNS la final.
 
 ## Development
 
-Server de dev (background): `npx astro dev --background` (stop/status/logs: `astro dev stop` etc.), http://localhost:4321.
-Site-ul live original rămâne sursa de adevăr vizuală: compară pe viewport 1280px. Truc pentru screenshot-uri în Browser pane ascuns: pune viewport înalt (ex. 1280×3000) + navigate force + wait — scroll-ul simplu nu redesenează.
+`npx astro dev --background` (stop/status/logs: `npx astro dev stop` etc.), http://localhost:4321. Atenție: HMR-ul nu preia rutele noi (`Failed to update routes via HMR`) — repornește serverul după ce adaugi fișiere în `src/pages/`. Optimizarea imaginilor rulează doar la `astro build` (în dev se servesc originalele). Lighthouse local: `npx astro preview --port 4322` + `CHROME_PATH=<Chrome for Testing din ~/Library/Caches/ms-playwright> npx lighthouse <url> --preset=desktop`.
+
+Site-ul live original rămâne sursa de adevăr vizuală: compară la 1280px. Truc pentru screenshot-uri în Browser pane ascuns: viewport înalt (ex. 1280×3000) + navigate force + wait — scroll-ul simplu nu redesenează.
 
 Git: commit-uri mici per pas, mesaje în română. Nu face deploy, nu atinge DNS.
