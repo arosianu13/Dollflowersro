@@ -66,6 +66,7 @@ Verificat unu-la-unu cu `extraction/`: toate cele 52 de URL-uri canonice (13 pag
 - Fundalurile hero de pe `kits.themecy.com` NU se replică (pe live sunt blocate ca mixed content → crem); imaginile nu mai sunt accesibile (302 către kadencewp.com, 2026-08-22).
 - Heroul articolelor are ca fundal `cover` cu overlay semi-transparent (ca pe live); listările folosesc `cover` la ratio 2:3.
 - „Join Now" → `/membership/` (era `/register/`). Nota din descrierea sesiunii apare sub titlu (aprobat).
+- Galeria „despre” de pe homepage: legendele dublate (pill alb + figcaption) existau și pe live; la cererea clientului figcaption-ul e ascuns cu `visibility:hidden` în `site.css` (păstrează spațierea).
 - Heading-uri re-etichetate pentru ordine semantică (h6/h5/h4 „eyebrow” → p/h3/h4, footer h5 → p) cu tipografia originală pinuită prin clase; verificat programatic 0 diferențe de layout pe 264 de elemente.
 - Formularul de înscriere: nume, email, telefon, atelierul dorit (select cu sesiunile viitoare din `sesiuni` + „alt atelier"), nr. locuri, + adresa (opțional, pentru factură — textul paginii o cere) și mesaj (opțional). Contact/giftcard păstrează câmpurile și textele originale.
 - Meta description: originalul nu avea; generate din descrierea categoriei / excerpt / începutul articolului, iar pentru paginile statice scrise de mână. `<title>` identic cu originalul (`metaTitle` în frontmatter).
