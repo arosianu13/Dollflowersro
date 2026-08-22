@@ -1,0 +1,14 @@
+# Cloudflare Pages — rewrite-uri si redirect-uri de migrare de pe WordPress.
+
+# Feed-urile RSS sunt generate ca index.xml; servite la URL-urile WordPress.
+/feed/                        /feed/index.xml                        200
+/category/:slug/feed/         /category/:slug/feed/index.xml         200
+
+# URL-uri WordPress care nu mai exista -> 301
+/comments/feed/               /feed/                                 301
+/:year/:month/:day/:slug/feed/ /feed/                                301
+/register/                    /membership/                           301
+/author/dollmaker/            /                                      301
+/wp-login.php                 /                                      301
+/wp-admin/*                   /                                      301
+/2021/10/19/day-makeup-look/  /                                      301

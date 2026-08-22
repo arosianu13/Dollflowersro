@@ -1,0 +1,29 @@
+# Rebuild zilnic pe Cloudflare Pages, ca sesiunile de ateliere cu data trecută
+# să dispară de pe homepage fără commit (filtrarea se face la build).
+#
+# Configurare (o singură dată, la deploy):
+#   1. Cloudflare Pages → proiect → Settings → Builds & deployments → Deploy hooks
+#      → „Add deploy hook” (branch: main) → copiază URL-ul.
+#   2. GitHub → repo → Settings → Secrets and variables → Actions → New secret:
+#      CLOUDFLARE_DEPLOY_HOOK_URL = <URL-ul de mai sus>   # PLACEHOLDER până atunci
+name: Rebuild zilnic (Cloudflare Pages)
+
+on:
+  schedule:
+    - cron: '15 3 * * *' # zilnic la 03:15 UTC (06:15 ora României vara)
+  workflow_dispatch: {}
+
+jobs:
+  deploy-hook:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Apelează deploy hook-ul Cloudflare Pages
+        env:
+          HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::error::Secretul CLOUDFLARE_DEPLOY_HOOK_URL nu este setat (vezi comentariul din workflow)."
+            exit 1
+          fi
+          curl --fail --silent --show-error -X POST "$HOOK"
+          echo "Rebuild declanșat."

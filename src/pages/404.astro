@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const bodyClass = 'error404 content-title-style-above content-width-narrow content-style-unboxed content-vertical-padding-show transparent-header mobile-transparent-header';
+---
+<BaseLayout title="Pagina nu există – Dollflowers" description="Pagina căutată nu există." bodyClass={bodyClass} current="">
+  <section class="entry-hero page-hero-section entry-hero-layout-standard">
+    <div class="entry-hero-container-inner">
+      <div class="hero-section-overlay"></div>
+      <div class="hero-container site-container">
+        <header class="entry-header page-title title-align-center">
+          <h1 class="entry-title">Hopa, pagina asta nu există!</h1>
+        </header>
+      </div>
+    </div>
+  </section>
+  <div id="primary" class="content-area">
+    <div class="content-container site-container">
+      <main id="main" class="site-main" role="main">
+        <div class="content-wrap">
+          <article class="entry content-bg single-entry page">
+            <div class="entry-content-wrap">
+              <div class="entry-content single-content">
+                <p>Poate păpușica s-a mutat, poate linkul a fost greșit. Încearcă de la <a href="/">început</a> sau aruncă un ochi pe <a href="/category/brose/">broșe</a> și <a href="/membership/">ateliere</a>. :)</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </main>
+    </div>
+  </div>
+</BaseLayout>
