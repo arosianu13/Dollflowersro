@@ -38,8 +38,11 @@ collections:
           - { value: papusi-personalizate, label: Păpuși personalizate }
           - { value: coronite-pentru-usa, label: Coronițe pentru ușa }
           - { value: decoratiuni-craciun, label: Decorațiuni Crăciun }
-      - { name: cover, label: Imagine principală, widget: image }
-      - { name: body, label: Conținut, widget: markdown }
+      - { name: cover, label: Imagine principală, widget: image, hint: 'Apare în listări (ratio 2:3) și ca fundal al titlului articolului' }
+      - { name: excerpt, label: Rezumat (listări), widget: string, required: false }
+      - { name: metaTitle, label: 'Titlu SEO (<title>)', widget: string, required: false, hint: 'Implicit: „Titlu – Dollflowers”' }
+      - { name: updated, label: Actualizat la, widget: datetime, required: false }
+      - { name: body, label: Conținut, widget: markdown, hint: 'Articolele migrate din WordPress au conținutul ca HTML — editează-le în modul „Raw”/Markdown.' }
 
   - name: ateliere
     label: Ateliere (descrieri)
@@ -52,8 +55,11 @@ collections:
     fields:
       - { name: title, label: Titlu, widget: string }
       - { name: date, label: Data publicării, widget: datetime }
-      - { name: cover, label: Imagine principală, widget: image }
-      - { name: body, label: Conținut, widget: markdown }
+      - { name: cover, label: Imagine principală, widget: image, hint: 'Apare în listări (ratio 2:3) și ca fundal al titlului articolului' }
+      - { name: excerpt, label: Rezumat (listări), widget: string, required: false }
+      - { name: metaTitle, label: 'Titlu SEO (<title>)', widget: string, required: false, hint: 'Implicit: „Titlu – Dollflowers”' }
+      - { name: updated, label: Actualizat la, widget: datetime, required: false }
+      - { name: body, label: Conținut, widget: markdown, hint: 'Articolele migrate din WordPress au conținutul ca HTML — editează-le în modul „Raw”/Markdown.' }
 
   - name: sesiuni
     label: 'Sesiuni programate (homepage: Următoarele ateliere)'

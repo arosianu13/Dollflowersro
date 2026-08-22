@@ -57,6 +57,7 @@ export default function optimizeImages() {
             let html = await readFile(f, 'utf8');
             const mainStart = html.indexOf('<main');
             let firstInMain = true;
+            let preload = '';
             const tags = [...html.matchAll(/<img\b[^>]*?\ssrc="(\/uploads\/[^"]+\.(?:jpe?g|png))"[^>]*>/gi)];
             for (const m of tags) {
               const tag = m[0];
@@ -79,8 +80,11 @@ export default function optimizeImages() {
                 (lcp ? ' fetchpriority="high"' : ' loading="lazy"');
               t = t.replace(` src="${m[1]}"`, ` src="${largest.url}"${attrs}`);
               html = html.replace(tag, t);
+              if (lcp) preload = `<link rel="preload" as="image" href="${largest.url}" imagesrcset="${srcset}" imagesizes="${sizes}" fetchpriority="high">`;
               imgs++;
             }
+            // preload pentru imaginea LCP (prima din <main>)
+            if (preload) html = html.replace('</head>', preload + '</head>');
             // fundaluri inline (hero articole)
             html = await replaceBg(html, variants);
             await writeFile(f, html);
