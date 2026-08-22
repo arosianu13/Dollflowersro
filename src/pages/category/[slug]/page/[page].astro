@@ -1,0 +1,23 @@
+---
+// Paginile 2+ ale arhivelor: /category/<slug>/page/<n>/ (ca în WordPress).
+import CategoryPage from '../../../../components/CategoryPage.astro';
+import { CATEGORII } from '../../../../data/categorii';
+import { getArticole, PE_PAGINA } from '../../../../lib/articole';
+
+export async function getStaticPaths() {
+  const articole = await getArticole();
+  return CATEGORII.flatMap((cat) => {
+    const ale = articole.filter((a) => a.categories.includes(cat.slug));
+    const total = Math.ceil(ale.length / PE_PAGINA);
+    return Array.from({ length: Math.max(0, total - 1) }, (_, i) => {
+      const page = i + 2;
+      return {
+        params: { slug: cat.slug, page: String(page) },
+        props: { cat, articole: ale.slice((page - 1) * PE_PAGINA, page * PE_PAGINA), page, total },
+      };
+    });
+  });
+}
+const { cat, articole, page, total } = Astro.props;
+---
+<CategoryPage cat={cat} articole={articole} page={page} total={total} />

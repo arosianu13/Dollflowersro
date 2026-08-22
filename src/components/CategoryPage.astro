@@ -1,0 +1,58 @@
+---
+// Pagina de arhivă a unei categorii (markup Kadence „post-archive”).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LoopEntry from './LoopEntry.astro';
+import SocialIcon from './SocialIcon.astro';
+import type { Articol } from '../lib/articole';
+import type { Categorie } from '../data/categorii';
+import { textScurt } from '../lib/articole';
+
+interface Props {
+  cat: Categorie;
+  articole: Articol[];
+  page: number;
+  total: number; // număr total de pagini
+}
+const { cat, articole, page, total } = Astro.props;
+const url = (p: number) => (p === 1 ? `/category/${cat.slug}/` : `/category/${cat.slug}/page/${p}/`);
+const bodyClass = `archive category category-${cat.slug} wp-embed-responsive hfeed content-title-style-above content-width-fullwidth content-style-boxed content-vertical-padding-show transparent-header mobile-transparent-header`;
+const description = cat.descriere
+  ? textScurt(cat.descriere)
+  : `${cat.label} handmade de la Dollflowers — păpuși și cadouri unicat, manufacturate în România.`;
+const title = page > 1 ? `${cat.label} – Pagina ${page} – Dollflowers` : `${cat.label} – Dollflowers`;
+const ogImage = articole[0]?.cover;
+---
+<BaseLayout title={title} description={description} bodyClass={bodyClass} current={`/category/${cat.slug}/`} ogImage={ogImage}>
+  <section class="entry-hero post-archive-hero-section entry-hero-layout-fullwidth">
+    <div class="entry-hero-container-inner">
+      <div class="hero-section-overlay"></div>
+      <div class="hero-container site-container">
+        <header class="entry-header post-archive-title title-align-center title-tablet-align-inherit title-mobile-align-inherit">
+          <h1 class="page-title archive-title">{cat.label}</h1>
+          {cat.descriere && <div class="archive-description" set:html={cat.descriere} />}
+        </header>
+      </div>
+    </div>
+  </section>
+  <div id="primary" class="content-area">
+    <div class="content-container site-container">
+      <main id="main" class="site-main" role="main">
+        <div id="archive-container" class="content-wrap grid-cols post-archive grid-sm-col-2 grid-lg-col-3 item-image-style-above">
+          {articole.map((a) => <LoopEntry articol={a} />)}
+        </div>
+        {total > 1 && (
+          <nav class="navigation pagination" aria-label="Page navigation">
+            <h2 class="screen-reader-text">Page navigation</h2>
+            <div class="nav-links">
+              {page > 1 && <a class="prev page-numbers" href={url(page - 1)}><span class="screen-reader-text">Previous Page</span><span class="kadence-svg-iconset svg-baseline"><SocialIcon name="arrow-left" bare /></span></a>}
+              {Array.from({ length: total }, (_, i) => i + 1).map((p) =>
+                p === page ? <span aria-current="page" class="page-numbers current">{p}</span> : <a class="page-numbers" href={url(p)}>{p}</a>
+              )}
+              {page < total && <a class="next page-numbers" href={url(page + 1)}><span class="screen-reader-text">Next Page</span><span class="kadence-svg-iconset svg-baseline"><SocialIcon name="arrow-right" bare /></span></a>}
+            </div>
+          </nav>
+        )}
+      </main>
+    </div>
+  </div>
+</BaseLayout>

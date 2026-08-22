@@ -1,0 +1,18 @@
+---
+import CategoryPage from '../../../components/CategoryPage.astro';
+import { CATEGORII } from '../../../data/categorii';
+import { getArticole, PE_PAGINA } from '../../../lib/articole';
+
+export async function getStaticPaths() {
+  const articole = await getArticole();
+  return CATEGORII.map((cat) => {
+    const ale = articole.filter((a) => a.categories.includes(cat.slug));
+    return {
+      params: { slug: cat.slug },
+      props: { cat, articole: ale.slice(0, PE_PAGINA), total: Math.max(1, Math.ceil(ale.length / PE_PAGINA)) },
+    };
+  });
+}
+const { cat, articole, total } = Astro.props;
+---
+<CategoryPage cat={cat} articole={articole} page={1} total={total} />

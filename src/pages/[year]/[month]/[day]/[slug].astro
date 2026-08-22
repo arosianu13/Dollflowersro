@@ -1,0 +1,98 @@
+---
+// Pagina unui articol, la URL-ul WordPress original: /aaaa/ll/zz/slug/
+import { render } from 'astro:content';
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import LoopEntry from '../../../../components/LoopEntry.astro';
+import SocialIcon from '../../../../components/SocialIcon.astro';
+import { categorie } from '../../../../data/categorii';
+import { getArticole, fmtDataEn, textScurt, type Articol } from '../../../../lib/articole';
+import '../../../../styles/kadence/related-posts.min.css';
+
+export async function getStaticPaths() {
+  const toate = await getArticole(); // desc după dată
+  return toate.map((a, i) => {
+    const [, year, month, day, slug] = a.path.split('/');
+    // Navigare cronologică între toate articolele (ca în WordPress)
+    const newer = toate[i - 1];
+    const older = toate[i + 1];
+    const similare = toate
+      .filter((b) => b.id !== a.id && b.categories.some((c) => a.categories.includes(c)))
+      .slice(0, 3);
+    return { params: { year, month, day, slug }, props: { articol: a, older, newer, similare } };
+  });
+}
+
+interface Props {
+  articol: Articol;
+  older?: Articol;
+  newer?: Articol;
+  similare: Articol[];
+}
+const { articol: a, older, newer, similare } = Astro.props;
+const { Content } = await render(a.entry);
+const bodyClass = `single single-post wp-embed-responsive content-title-style-above content-width-narrow content-style-unboxed content-vertical-padding-show transparent-header mobile-transparent-header`;
+const description = a.excerpt ? textScurt(a.excerpt) : textScurt(a.entry.body ?? '') || `${a.title} — Dollflowers, păpuși handmade.`;
+---
+<BaseLayout title={a.metaTitle ?? `${a.title} – Dollflowers`} description={description} bodyClass={bodyClass} current={`/category/${a.categories[0]}/`} ogImage={a.cover}>
+  <section class="entry-hero post-hero-section entry-hero-layout-standard">
+    <div class="entry-hero-container-inner">
+      <div class="hero-section-overlay"></div>
+      <div class="hero-container site-container">
+        <header class="entry-header post-title title-align-center title-tablet-align-inherit title-mobile-align-inherit">
+          <div class="entry-taxonomies">
+            <span class="category-links term-links category-style-normal">
+              {a.categories.map((c) => <a href={`/category/${c}/`} rel="tag">{categorie(c)?.label ?? c}</a>)}
+            </span>
+          </div>
+          <h1 class="entry-title">{a.title}</h1>
+          <div class="entry-meta entry-meta-divider-dot">
+            <span class="posted-by"><span class="meta-label">By</span><span class="author vcard"><span class="fn n">Andreea</span></span></span>
+            <span class="posted-on">
+              <time class="entry-date published" datetime={a.date.toISOString()}>{fmtDataEn(a.date)}</time>
+              {a.updated && <time class="updated" datetime={a.updated.toISOString()}>{fmtDataEn(a.updated)}</time>}
+            </span>
+          </div>
+        </header>
+      </div>
+    </div>
+  </section>
+  <div id="primary" class="content-area">
+    <div class="content-container site-container">
+      <main id="main" class="site-main" role="main">
+        <div class="content-wrap">
+          <article class:list={['entry content-bg single-entry post type-post status-publish format-standard has-post-thumbnail hentry', a.categories.map((c) => `category-${c}`)]}>
+            <div class="entry-content-wrap">
+              <div class="entry-content single-content">
+                <Content />
+              </div>
+              <footer class="entry-footer"></footer>
+            </div>
+          </article>
+          {(older || newer) && (
+            <nav class="navigation post-navigation" aria-label="Posts">
+              <h2 class="screen-reader-text">Post navigation</h2>
+              <div class="nav-links">
+                {older && <div class="nav-previous"><a href={older.path} rel="prev"><div class="post-navigation-sub"><small><span class="kadence-svg-iconset svg-baseline"><SocialIcon name="arrow-left-alt" bare /></span>Previous</small></div>{older.title}</a></div>}
+                {newer && <div class="nav-next"><a href={newer.path} rel="next"><div class="post-navigation-sub"><small>Next<span class="kadence-svg-iconset svg-baseline"><SocialIcon name="arrow-right-alt" bare /></span></small></div>{newer.title}</a></div>}
+              </div>
+            </nav>
+          )}
+          {similare.length > 0 && (
+            <div class="entry-related alignfull entry-related-style-wide">
+              <div class="entry-related-inner content-container site-container">
+                <div class="entry-related-inner-content alignwide">
+                  <h2 class="entry-related-title">Similar Posts</h2>
+                  <div class="entry-related-carousel">
+                    <div class="grid-cols grid-sm-col-2 grid-lg-col-3">
+                      {similare.map((s) => <div class="carousel-item"><LoopEntry articol={s} headingLevel="h3" /></div>)}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </main>
+    </div>
+  </div>
+</BaseLayout>

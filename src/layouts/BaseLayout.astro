@@ -8,30 +8,26 @@ import '../styles/kadence/global.min.css';
 import '../styles/kadence/header.min.css';
 import '../styles/kadence/content.min.css';
 import '../styles/kadence/footer.min.css';
-import '../styles/kadence/style-blocks-rowlayout.css';
-import '../styles/kadence/style-blocks-column.css';
-import '../styles/kadence/style-blocks-image.css';
-import '../styles/kadence/style-blocks-infobox.css';
-import '../styles/kadence/style-blocks-iconlist.css';
-import '../styles/kadence/style-blocks-advancedbtn.css';
-import '../styles/kadence/style-blocks-spacer.css';
-import '../styles/kadence/kadence-inline.css';
-import '../styles/kadence/kadence-blocks-home.css';
-import '../styles/kadence/kadence-custom.css';
+import '../styles/kadence/theme-global.css';
+import '../styles/site.css';
 
 interface Props {
   title: string;
   description?: string;
   bodyClass?: string;
   current?: string; // path-ul curent, pentru starea activă din meniu
+  ogImage?: string;
 }
 
 const {
   title,
-  description = 'Păpuși handmade, broșe și cadouri unicat, manufacturate în România.',
+  description = 'Păpuși handmade, broșe și cadouri unicat, manufacturate în România, de Andreea și Eli.',
   bodyClass = '',
   current = Astro.url.pathname,
+  ogImage = '/uploads/2022/12/img_4332.jpg',
 } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
 <html lang="ro">
@@ -40,7 +36,19 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="icon" href="/uploads/2022/09/cropped-cropped-2D1E585F-2F83-40E0-8016-3F1FF60974CC.jpeg" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(ogImage, Astro.site)} />
+    <meta property="og:locale" content="ro_RO" />
+    <meta property="og:site_name" content="Dollflowers" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icon.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -52,13 +60,11 @@ const {
     <div id="wrapper" class="site wp-site-blocks">
       <div id="inner-wrap" class="wrap hfeed kt-clear">
         <Header current={current} />
-        <main id="main" class="site-main" role="main">
-          <slot />
-        </main>
+        <slot />
         <Footer />
       </div>
     </div>
     <MobileDrawer current={current} />
-    <script src="/js/kadence-navigation.min.js" is:inline></script>
+    <script src="/js/kadence-navigation.min.js" is:inline defer></script>
   </body>
 </html>

@@ -16,8 +16,11 @@ const produse = defineCollection({
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),
+    updated: z.coerce.date().optional(),
     categories: z.array(z.enum(CATEGORII)).min(1),
     cover: z.string(),
+    excerpt: z.string().optional(),
+    metaTitle: z.string().optional(),
   }),
 });
 
@@ -26,7 +29,10 @@ const ateliere = defineCollection({
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),
+    updated: z.coerce.date().optional(),
     cover: z.string(),
+    excerpt: z.string().optional(),
+    metaTitle: z.string().optional(),
   }),
 });
 

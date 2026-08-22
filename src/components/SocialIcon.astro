@@ -1,21 +1,17 @@
 ---
+// Iconiță SVG Kadence. Cu `bare`, randează doar <svg> (fără span-ul wrapper).
 import { ICONS } from '../data/icons';
 
 interface Props {
-  name: keyof typeof ICONS | string;
+  name: string;
+  bare?: boolean;
 }
-const icon = ICONS[Astro.props.name as string];
+const { name, bare = false } = Astro.props;
+const icon = ICONS[name];
+if (!icon) throw new Error(`Iconiță necunoscută: ${name}`);
 ---
-<span class="kadence-svg-iconset"
-  ><svg
-    aria-hidden="true"
-    class={`kadence-svg-icon kadence-${Astro.props.name}-svg`}
-    fill="currentColor"
-    version="1.1"
-    xmlns="http://www.w3.org/2000/svg"
-    width={icon.width}
-    height={icon.height}
-    viewBox={icon.viewBox}
-    ><title>{icon.title}</title><path d={icon.path}></path>
-  </svg></span
->
+{bare ? (
+  <svg aria-hidden="true" class={`kadence-svg-icon kadence-${name}-svg`} fill="currentColor" version="1.1" xmlns="http://www.w3.org/2000/svg" width={icon.width} height={icon.height} viewBox={icon.viewBox}><title>{icon.title}</title><path d={icon.path}></path></svg>
+) : (
+  <span class="kadence-svg-iconset"><svg aria-hidden="true" class={`kadence-svg-icon kadence-${name}-svg`} fill="currentColor" version="1.1" xmlns="http://www.w3.org/2000/svg" width={icon.width} height={icon.height} viewBox={icon.viewBox}><title>{icon.title}</title><path d={icon.path}></path></svg></span>
+)}

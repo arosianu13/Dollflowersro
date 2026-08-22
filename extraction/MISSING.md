@@ -20,3 +20,7 @@
 - Șters: articolul demo `day-makeup-look` (html + md) și toate imaginile `assets/2021/10/` (stock Pexels folosite doar de articolul demo).
 - Eliminat din `content/about.md` și `content/contact.md` referința la `141315-eyeshadow-...png` (imagine 404 și pe site-ul live).
 - Heroul paginilor (page/post/archive `entry-hero`) referențiază fundaluri de pe `http://kits.themecy.com/...` (kitul demo al temei). Pe site-ul live acestea NU se încarcă (mixed content http pe https, blocat de browser) — heroul se afișează doar cu fundalul crem `--global-palette8`. Replica va face la fel, fără imagini de fundal în hero.
+
+## Actualizare Faza 3
+
+- Fundalurile hero `kits.themecy.com/.../pexels-cottonbro-3737581.jpg` și `pexels-karolina-grabowska-4210373.jpg` **nu mai sunt accesibile** (2026-08-22: serverul răspunde 302 → kadencewp.com, fără imagine). Nu s-au putut salva; heroul rămâne crem, ca pe site-ul live.

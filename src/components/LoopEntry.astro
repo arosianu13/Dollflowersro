@@ -1,0 +1,38 @@
+---
+// Cardul de articol din listări (markup Kadence „loop-entry”).
+import type { Articol } from '../lib/articole';
+import { categorie } from '../data/categorii';
+import SocialIcon from './SocialIcon.astro';
+
+interface Props {
+  articol: Articol;
+  headingLevel?: 'h2' | 'h3';
+}
+const { articol: a, headingLevel = 'h2' } = Astro.props;
+const Heading = headingLevel;
+---
+<article class:list={['entry content-bg loop-entry post type-post status-publish format-standard has-post-thumbnail hentry', a.categories.map((c) => `category-${c}`)]}>
+  <a class="post-thumbnail kadence-thumbnail-ratio-2-3" href={a.path}>
+    <div class="post-thumbnail-inner">
+      <img src={a.cover} class="attachment-medium_large size-medium_large wp-post-image" alt={a.title} loading="lazy" decoding="async" />
+    </div>
+  </a>
+  <div class="entry-content-wrap">
+    <header class="entry-header">
+      <div class="entry-taxonomies">
+        <span class="category-links term-links category-style-normal">
+          {a.categories.map((c) => <a href={`/category/${c}/`} rel="tag">{categorie(c)?.label ?? c}</a>)}
+        </span>
+      </div>
+      <Heading class="entry-title"><a href={a.path} rel="bookmark">{a.title}</a></Heading>
+    </header>
+    <div class="entry-summary">{a.excerpt && <p>{a.excerpt}</p>}</div>
+    <footer class="entry-footer">
+      <div class="entry-actions">
+        <p class="more-link-wrap">
+          <a href={a.path} class="post-more-link">click me now<span class="screen-reader-text"> {a.title}</span><span class="kadence-svg-iconset svg-baseline"><SocialIcon name="arrow-right-alt" bare /></span></a>
+        </p>
+      </div>
+    </footer>
+  </div>
+</article>

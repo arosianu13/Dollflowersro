@@ -7,25 +7,36 @@ import Clienti from '../components/home/Clienti.astro';
 import Pasi from '../components/home/Pasi.astro';
 import Ateliere from '../components/home/Ateliere.astro';
 
+import '../styles/kadence/style-blocks-rowlayout.css';
+import '../styles/kadence/style-blocks-column.css';
+import '../styles/kadence/style-blocks-image.css';
+import '../styles/kadence/style-blocks-infobox.css';
+import '../styles/kadence/style-blocks-iconlist.css';
+import '../styles/kadence/style-blocks-advancedbtn.css';
+import '../styles/kadence/style-blocks-spacer.css';
+import '../styles/kadence/blocks-home.css';
+
 // Clasele de body ale paginii originale (layout fullwidth, header transparent).
 const bodyClass =
   'home page wp-embed-responsive footer-on-bottom content-title-style-hide content-width-fullwidth content-style-unboxed content-vertical-padding-hide transparent-header mobile-transparent-header';
 ---
 <BaseLayout title="Dollflowers – Happiness starts here!" bodyClass={bodyClass} current="/">
-  <div id="primary" class="content-area">
-    <div class="content-container site-container">
-      <article class="entry content-bg single-entry page">
-        <div class="entry-content-wrap">
-          <div class="entry-content single-content">
-            <Hero />
-            <Despre />
-            <Decoratiuni />
-            <Clienti />
-            <Pasi />
-            <Ateliere />
+  <main id="main" class="site-main" role="main">
+    <div id="primary" class="content-area">
+      <div class="content-container site-container">
+        <article class="entry content-bg single-entry page">
+          <div class="entry-content-wrap">
+            <div class="entry-content single-content">
+              <Hero />
+              <Despre />
+              <Decoratiuni />
+              <Clienti />
+              <Pasi />
+              <Ateliere />
+            </div>
           </div>
-        </div>
-      </article>
+        </article>
+      </div>
     </div>
-  </div>
+  </main>
 </BaseLayout>
