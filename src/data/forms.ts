@@ -5,7 +5,7 @@
 // !!! PLACEHOLDER !!! Înlocuiește cu access key-ul real (web3forms.com → Create
 // Access Key, primit pe email). Până atunci trimiterea returnează eroare și
 // utilizatorul vede mesajul de eroare al formularului.
-export const WEB3FORMS_ACCESS_KEY = 'd04ad4b4-87ea-4e3d-8d79-d662c22a47d5';
+export const WEB3FORMS_ACCESS_KEY = d04ad4b4-87ea-4e3d-8d79-d662c22a47d5 ;
 
 export const WEB3FORMS_ACTION = 'https://api.web3forms.com/submit';
 
