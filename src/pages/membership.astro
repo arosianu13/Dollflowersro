@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import PaginaStatica from '../layouts/PaginaStatica.astro';
+import Membership from '../components/pagini/Membership.astro';
+import '../styles/kadence/style-blocks-rowlayout.css';
+import '../styles/kadence/style-blocks-column.css';
+import '../styles/kadence/style-blocks-form.css';
+import '../styles/kadence/blocks-membership.css';
+
+// Opțiunile pentru „Atelierul dorit”: sesiunile vizibile, viitoare (la build).
+const azi = new Date();
+azi.setHours(0, 0, 0, 0);
+const fmt = new Intl.DateTimeFormat('ro-RO', { day: 'numeric', month: 'long', timeZone: 'Europe/Bucharest' });
+const sesiuni = (await getCollection('sesiuni'))
+  .filter((s) => s.data.vizibil && s.data.data >= azi)
+  .sort((a, b) => a.data.data.getTime() - b.data.data.getTime());
+const optiuni = [
+  ...sesiuni.map((s) => {
+    const label = `${s.data.titlu} — ${fmt.format(s.data.data)}, ${s.data.locatie}, ${s.data.interval}`;
+    return { value: label, label };
+  }),
+  { value: 'Alt atelier / nu știu încă', label: 'Alt atelier / nu știu încă (spune-ne în mesaj)' },
+];
+---
+<PaginaStatica
+  title="Înscrieri ateliere – Dollflowers"
+  description="Înscrie-te la atelierele Dollflowers de păpuși-broșă, coronițe și decorațiuni: cum funcționează, cum se plătește și formularul de înscriere."
+  current="/membership/"
+>
+  <Membership optiuni={optiuni} />
+</PaginaStatica>

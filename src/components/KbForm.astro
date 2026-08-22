@@ -1,0 +1,44 @@
+---
+// Formular cu markup-ul Kadence Forms, trimis prin Formspark (fără backend).
+// Validare de bază + honeypot anti-spam + mesaj de confirmare: public/js/forms.js
+import { FORMSPARK_IDS, formsparkAction, type Formular, type Camp } from '../data/forms';
+
+interface Props {
+  form: Formular;
+  /** opțiuni suplimentare pentru un câmp select (ex. sesiunile de ateliere) */
+  options?: Record<string, { value: string; label: string }[]>;
+}
+const { form, options = {} } = Astro.props;
+const id = FORMSPARK_IDS[form.key];
+const fid = `kb_field_${form.key}`;
+const widthCls = (c: Camp) =>
+  c.width === 50 ? 'kb-field-desk-width-50 kb-field-mobile-width-100' : 'kb-field-desk-width-100';
+const cls = (c: Camp, i: number) =>
+  `kb-field kb-${c.type === 'select' ? 'select' : 'text'}-style-field kb-${c.type === 'textarea' ? 'textarea' : c.type === 'select' ? 'select' : c.type === 'email' ? 'email' : 'text'}-field kb-field-${i}`;
+---
+<form class="kb-form" action={formsparkAction(id)} method="post" data-formspark={id} data-success={form.succes} data-error={form.eroare} novalidate>
+  {form.campuri.map((c, i) => (
+    <div class:list={['kadence-blocks-form-field', `kb-form-field-${i}`, widthCls(c), 'kb-input-size-standard']}>
+      <label for={`${fid}_${i}`}>{c.label}{c.required && <span class="required">*</span>}</label>
+      {c.type === 'textarea' ? (
+        <textarea name={c.name} id={`${fid}_${i}`} data-label={c.label} placeholder={c.placeholder} class={cls(c, i)} rows={c.rows ?? 4} data-required={c.required ? 'yes' : undefined} data-required-message={c.requiredMessage} />
+      ) : c.type === 'select' ? (
+        <select name={c.name} id={`${fid}_${i}`} data-label={c.label} class={cls(c, i)} data-required={c.required ? 'yes' : undefined} data-required-message={c.requiredMessage}>
+          <option value="" disabled selected>{c.label}</option>
+          {[...(c.options ?? []), ...(options[c.name] ?? [])].map((o) => <option value={o.value}>{o.label}</option>)}
+        </select>
+      ) : (
+        <input name={c.name} id={`${fid}_${i}`} data-label={c.label} type={c.type} placeholder={c.placeholder} value="" class={cls(c, i)} data-required={c.required ? 'yes' : undefined} data-required-message={c.requiredMessage} data-validation-message={c.validationMessage} min={c.min} max={c.max} inputmode={c.type === 'tel' ? 'tel' : c.type === 'number' ? 'numeric' : undefined} />
+      )}
+      {c.help && <span class="kb-field-help">{c.help}</span>}
+    </div>
+  ))}
+  <input type="hidden" name="_email.subject" value={form.subject} />
+  <input type="hidden" name="_email.from" value="Dollflowers.ro" />
+  <input type="hidden" name="_pagina" value={Astro.url.pathname} />
+  <label class="kadence-verify-label" aria-hidden="true">Website<input class="kadence-blocks-field verify" type="text" name="_honeypot" autocomplete="off" tabindex="-1" placeholder="Website" /></label>
+  <div class="kadence-blocks-form-field kb-submit-field kb-field-desk-width-100">
+    <button type="submit" class:list={['kb-forms-submit button kb-button-size-standard', `kb-button-width-${form.submitWidth}`]}>{form.submit}</button>
+  </div>
+</form>
+<script src="/js/forms.js" is:inline defer></script>

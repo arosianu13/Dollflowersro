@@ -3,5 +3,16 @@
 
 
 
-.kb-row-layout-id642_94af09-67 .absolute {\n  position: absolute;\n  width: 400px;\n  top: -200px;\n  right: -180px;\n}\n.kb-row-layout-id642_94af09-67 .low-index {\n  z-index: 1;\n}\n.kb-row-layout-id642_94af09-67 {\n  overflow: hidden;\n}
+.kb-row-layout-id642_94af09-67 .absolute {
+  position: absolute;
+  width: 400px;
+  top: -200px;
+  right: -180px;
+}
+.kb-row-layout-id642_94af09-67 .low-index {
+  z-index: 1;
+}
+.kb-row-layout-id642_94af09-67 {
+  overflow: hidden;
+}
 

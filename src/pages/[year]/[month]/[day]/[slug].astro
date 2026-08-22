@@ -35,7 +35,7 @@ const description = a.excerpt ? textScurt(a.excerpt) : textScurt(a.entry.body ??
 ---
 <BaseLayout title={a.metaTitle ?? `${a.title} – Dollflowers`} description={description} bodyClass={bodyClass} current={`/category/${a.categories[0]}/`} ogImage={a.cover}>
   <section class="entry-hero post-hero-section entry-hero-layout-standard">
-    <div class="entry-hero-container-inner">
+    <div class="entry-hero-container-inner" style={`background-image:url('${a.cover}');background-repeat:no-repeat;background-position:center center;background-size:cover;background-attachment:scroll;`}>
       <div class="hero-section-overlay"></div>
       <div class="hero-container site-container">
         <header class="entry-header post-title title-align-center title-tablet-align-inherit title-mobile-align-inherit">

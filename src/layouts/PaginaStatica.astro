@@ -1,0 +1,31 @@
+---
+// Wrapper pentru paginile statice construite din blocuri Kadence (fullwidth, fără hero).
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  current: string;
+  extraBodyClass?: string;
+  ogImage?: string;
+}
+const { title, description, current, extraBodyClass = '', ogImage } = Astro.props;
+const bodyClass = `page wp-embed-responsive content-title-style-hide content-width-fullwidth content-style-unboxed content-vertical-padding-hide transparent-header mobile-transparent-header ${extraBodyClass}`;
+---
+<BaseLayout title={title} description={description} bodyClass={bodyClass} current={current} ogImage={ogImage}>
+  <div id="primary" class="content-area">
+    <div class="content-container site-container">
+      <main id="main" class="site-main" role="main">
+        <div class="content-wrap">
+          <article class="entry content-bg single-entry page type-page status-publish hentry">
+            <div class="entry-content-wrap">
+              <div class="entry-content single-content">
+                <slot />
+              </div>
+            </div>
+          </article>
+        </div>
+      </main>
+    </div>
+  </div>
+</BaseLayout>

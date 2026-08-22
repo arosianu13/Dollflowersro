@@ -58,13 +58,17 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   </head>
   <body class:list={['wp-custom-logo wp-theme-kadence footer-on-bottom animate-body-popup hide-focus-outline link-style-standard', bodyClass]}>
     <div id="wrapper" class="site wp-site-blocks">
+      <a class="skip-link screen-reader-text scroll-ignore" href="#main">Skip to content</a>
+      <Header current={current} />
       <div id="inner-wrap" class="wrap hfeed kt-clear">
-        <Header current={current} />
         <slot />
-        <Footer />
       </div>
+      <Footer />
     </div>
     <MobileDrawer current={current} />
+    <script is:inline>
+      var kadenceConfig = {"screenReader":{"expand":"Expand child menu","collapse":"Collapse child menu"},"breakPoints":{"desktop":"1024","tablet":768},"scrollOffset":"0"};
+    </script>
     <script src="/js/kadence-navigation.min.js" is:inline defer></script>
   </body>
 </html>

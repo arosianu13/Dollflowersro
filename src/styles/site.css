@@ -1,0 +1,15 @@
+/* Ajustări proprii peste CSS-ul Kadence (minimale). */
+
+/* Select-urile din formulare, la fel ca inputurile text (Kadence le lasă transparente). */
+.kb-form .kb-select-field {
+  background-color: #fff;
+  min-height: 49px;
+}
+
+/* Mesajele formularelor (confirmare / eroare), randate de public/js/forms.js */
+.kb-form-notice {
+  margin-top: 16px;
+}
+.kb-form-notice.kb-form-error-msg {
+  width: auto;
+}
