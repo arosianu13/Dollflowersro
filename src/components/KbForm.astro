@@ -1,7 +1,7 @@
 ---
-// Formular cu markup-ul Kadence Forms, trimis prin Formspark (fără backend).
+// Formular cu markup-ul Kadence Forms, trimis prin Web3Forms (fără backend).
 // Validare de bază + honeypot anti-spam + mesaj de confirmare: public/js/forms.js
-import { FORMSPARK_IDS, formsparkAction, type Formular, type Camp } from '../data/forms';
+import { WEB3FORMS_ACCESS_KEY, WEB3FORMS_ACTION, type Formular, type Camp } from '../data/forms';
 
 interface Props {
   form: Formular;
@@ -9,14 +9,13 @@ interface Props {
   options?: Record<string, { value: string; label: string }[]>;
 }
 const { form, options = {} } = Astro.props;
-const id = FORMSPARK_IDS[form.key];
 const fid = `kb_field_${form.key}`;
 const widthCls = (c: Camp) =>
   c.width === 50 ? 'kb-field-desk-width-50 kb-field-mobile-width-100' : 'kb-field-desk-width-100';
 const cls = (c: Camp, i: number) =>
   `kb-field kb-${c.type === 'select' ? 'select' : 'text'}-style-field kb-${c.type === 'textarea' ? 'textarea' : c.type === 'select' ? 'select' : c.type === 'email' ? 'email' : 'text'}-field kb-field-${i}`;
 ---
-<form class="kb-form" action={formsparkAction(id)} method="post" data-formspark={id} data-success={form.succes} data-error={form.eroare} novalidate>
+<form class="kb-form" action={WEB3FORMS_ACTION} method="post" data-web3forms data-success={form.succes} data-error={form.eroare} novalidate>
   {form.campuri.map((c, i) => (
     <div class:list={['kadence-blocks-form-field', `kb-form-field-${i}`, widthCls(c), 'kb-input-size-standard']}>
       <label for={`${fid}_${i}`}>{c.label}{c.required && <span class="required">*</span>}</label>
@@ -33,10 +32,13 @@ const cls = (c: Camp, i: number) =>
       {c.help && <span class="kb-field-help">{c.help}</span>}
     </div>
   ))}
-  <input type="hidden" name="_email.subject" value={form.subject} />
-  <input type="hidden" name="_email.from" value="Dollflowers.ro" />
-  <input type="hidden" name="_pagina" value={Astro.url.pathname} />
-  <label class="kadence-verify-label" aria-hidden="true">Website<input class="kadence-blocks-field verify" type="text" name="_honeypot" autocomplete="off" tabindex="-1" placeholder="Website" /></label>
+  <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
+  <input type="hidden" name="subject" value={form.subject} />
+  <input type="hidden" name="from_name" value="Dollflowers.ro" />
+  <input type="hidden" name="formular" value={form.key} />
+  <input type="hidden" name="pagina" value={Astro.url.pathname} />
+  <!-- honeypot Web3Forms: dacă e bifat, trimiterea e ignorată -->
+  <label class="kadence-verify-label" aria-hidden="true">Nu bifa<input class="kadence-blocks-field verify" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" /></label>
   <div class="kadence-blocks-form-field kb-submit-field kb-field-desk-width-100">
     <button type="submit" class:list={['kb-forms-submit button kb-button-size-standard', `kb-button-width-${form.submitWidth}`]}>{form.submit}</button>
   </div>

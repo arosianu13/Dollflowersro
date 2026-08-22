@@ -8,7 +8,7 @@ Site de prezentare pentru păpuși handmade — fără magazin, fără login. Li
 - **Astro 7** (output static) — `npm run build` → `dist/`
 - **Decap CMS** la `/admin` (git-based; local: `npx decap-server` + `npm run dev`)
 - **Deploy: Cloudflare Pages** — NU s-a făcut încă; DNS se face manual la final
-- **Formulare**: Formspark (fără backend), JS minimal în `public/js/forms.js`
+- **Formulare**: Web3Forms (fără backend), JS minimal în `public/js/forms.js`
 - JS de client doar strictul necesar: `public/js/kadence-navigation.min.js` (drawer mobil, din temă), `kt-accordion.min.js` (FAQ contact, din Kadence Blocks), `forms.js`
 
 ## Starea proiectului (2026-08-22) — CONSTRUCȚIA E COMPLETĂ, urmează doar publicarea
@@ -36,7 +36,7 @@ Ce rămâne sub 100 și de ce: *accessibility* → `color-contrast` (accentul co
 - `src/components/`: `Header`, `Footer`, `MobileDrawer`, `SocialIcon` (iconițe din `src/data/icons.ts`), `LoopEntry` (card listare), `CategoryPage`, `KbForm` (formulare), `home/*` (6 secțiuni homepage), `pagini/*` (conținutul Kadence al paginilor statice)
 - `src/content/`: `produse/` (38), `ateliere/` (9), `sesiuni/` — schema în `src/content.config.ts`. Corpul articolelor migrate e **HTML-ul original WP** (figure/figcaption), nu markdown — pentru fidelitate; articolele noi din Decap pot fi markdown.
 - `src/lib/articole.ts` — `getArticole()` (produse + ateliere, sortate desc), `pathArticol()` (permalink WP din data UTC + slug), `PE_PAGINA = 10`, helpers
-- `src/data/`: `nav.ts` (meniu, logo, social), `categorii.ts` (taxonomie + descrieri HTML din arhivele WP), `forms.ts` (definițiile formularelor + **ID-uri Formspark PLACEHOLDER**), `icons.ts`
+- `src/data/`: `nav.ts` (meniu, logo, social), `categorii.ts` (taxonomie + descrieri HTML din arhivele WP), `forms.ts` (definițiile formularelor + **access key Web3Forms PLACEHOLDER**), `icons.ts`
 - `src/styles/kadence/` — CSS-ul temei refolosit ca atare: `global/header/content/footer.min.css`, `theme-global.css` (theming-ul: paletă, tipografie, header/footer), `style-blocks-*.css`, `related-posts.min.css`, `blocks-<pagina>.css` (CSS-ul per-bloc generat de Kadence pentru home/about/contact/membership/giftcard). `src/styles/site.css` = singurele reguli proprii (select-uri, mesaje formular, pinuirea tipografiei pentru heading-urile re-etichetate). `src/styles/fonts.css` = @font-face self-hosted (`public/fonts/`, latin + latin-ext).
 - `integrations/optimize-images.mjs` — la `astro:build:done`: WebP 320–1440px pentru toate imaginile `/uploads` din `dist`, rescrie `<img>` (srcset/sizes pe context, width/height, lazy; prima imagine din `<main>` = LCP: eager + `<link rel=preload>`), rescrie fundalurile CSS/inline. Originalele rămân în `public/uploads/<an>/<lună>/` (aceleași căi ca în WP).
 - `public/`: `_redirects` (Cloudflare: rewrite feed-uri + 301-uri), `robots.txt`, `admin/` (Decap), `js/`, `fonts/`, favicon-uri generate din logo
@@ -56,7 +56,7 @@ Verificat unu-la-unu cu `extraction/`: toate cele 52 de URL-uri canonice (13 pag
 
 ## Placeholder-e care așteaptă valori reale (înainte de lansare)
 
-1. **Formspark** — `src/data/forms.ts`: `FORMSPARK_ID_CONTACT`, `FORMSPARK_ID_INSCRIERE`, `FORMSPARK_ID_GIFTCARD` → ID-urile din dashboard. Până atunci formularele afișează mesajul de eroare la trimitere. Honeypot: câmpul `_honeypot` (suportat nativ de Formspark). Subiectul emailului se setează din `_email.subject`.
+1. **Web3Forms** — `src/data/forms.ts`: `WEB3FORMS_ACCESS_KEY = 'WEB3FORMS_ACCESS_KEY_PLACEHOLDER'` → access key-ul real (web3forms.com, primit pe email; un singur key pentru toate cele 3 formulare, destinatarul e adresa din cont). Până atunci formularele afișează mesajul de eroare la trimitere. Honeypot: checkbox-ul `botcheck` (nativ Web3Forms). Subiectul emailului = câmpul `subject`; câmpul `formular` (contact/inscriere/giftcard) și `pagina` apar în email. Endpoint: `https://api.web3forms.com/submit` (JSON, răspuns `{success:true}`).
 2. **Decap / GitHub** — `public/admin/config.yml`: `repo: SETEAZA/dollflowersro` → repo-ul real; pe Cloudflare Pages e nevoie de un OAuth proxy pentru backend-ul GitHub (ex. un Worker `decap-oauth`) sau de trecerea la alt backend. `local_backend: true` trebuie scos/ignorat în producție.
 3. **Deploy hook** — secretul GitHub `CLOUDFLARE_DEPLOY_HOOK_URL` (vezi comentariul din workflow).
 

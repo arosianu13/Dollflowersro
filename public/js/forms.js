@@ -1,4 +1,4 @@
-/* Formulare Dollflowers: validare, honeypot, trimitere Formspark, confirmare. */
+/* Formulare Dollflowers: validare, honeypot, trimitere Web3Forms, confirmare. */
 (function () {
   'use strict';
   var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -45,7 +45,7 @@
     el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
 
-  document.querySelectorAll('form.kb-form[data-formspark]').forEach(function (form) {
+  document.querySelectorAll('form.kb-form[data-web3forms]').forEach(function (form) {
     form.querySelectorAll('.kb-field').forEach(function (f) {
       f.addEventListener('input', function () { if (f.classList.contains('has-error')) msg(f, ''); });
     });
@@ -53,19 +53,21 @@
       e.preventDefault();
       if (!validate(form)) return;
       // honeypot: dacă e completat, „reușim” în liniște fără să trimitem
-      var hp = form.querySelector('[name="_honeypot"]');
-      if (hp && hp.value) { form.hidden = true; notice(form, 'kadence-blocks-form-success', form.dataset.success); return; }
+      var hp = form.querySelector('[name="botcheck"]');
+      if (hp && hp.checked) { form.hidden = true; notice(form, 'kadence-blocks-form-success', form.dataset.success); return; }
       var btn = form.querySelector('.kb-forms-submit');
       var label = btn.textContent;
       btn.disabled = true; btn.textContent = 'Se trimite…';
       var data = {};
-      new FormData(form).forEach(function (v, k) { if (k !== '_honeypot') data[k] = v; });
+      new FormData(form).forEach(function (v, k) { data[k] = v; });
+      data.botcheck = false;
       fetch(form.action, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(data)
-      }).then(function (r) {
-        if (!r.ok) throw new Error('HTTP ' + r.status);
+      }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (!res.ok || !res.j || res.j.success !== true) throw new Error(res.j && res.j.message ? res.j.message : 'HTTP');
         form.hidden = true;
         notice(form, 'kadence-blocks-form-success', form.dataset.success);
       }).catch(function () {

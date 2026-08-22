@@ -1,15 +1,15 @@
-// Formulare fără backend, trimise prin Formspark (https://formspark.io).
+// Formulare fără backend, trimise prin Web3Forms (https://web3forms.com).
+// Un singur access key pentru toate formularele; emailurile ajung la adresa
+// cu care a fost creat key-ul. Formularul e identificat în email prin `subject`.
 //
-// !!! PLACEHOLDER !!! Înlocuiește ID-urile de mai jos cu cele reale din
-// dashboard-ul Formspark (Forms → <form> → ID). Până atunci trimiterea
-// returnează eroare și utilizatorul vede mesajul de eroare al formularului.
-export const FORMSPARK_IDS = {
-  contact: 'FORMSPARK_ID_CONTACT', // PLACEHOLDER
-  inscriere: 'FORMSPARK_ID_INSCRIERE', // PLACEHOLDER
-  giftcard: 'FORMSPARK_ID_GIFTCARD', // PLACEHOLDER
-} as const;
+// !!! PLACEHOLDER !!! Înlocuiește cu access key-ul real (web3forms.com → Create
+// Access Key, primit pe email). Până atunci trimiterea returnează eroare și
+// utilizatorul vede mesajul de eroare al formularului.
+export const WEB3FORMS_ACCESS_KEY = 'WEB3FORMS_ACCESS_KEY_PLACEHOLDER';
 
-export const formsparkAction = (id: string) => `https://submit-form.com/${id}`;
+export const WEB3FORMS_ACTION = 'https://api.web3forms.com/submit';
+
+export type FormKey = 'contact' | 'inscriere' | 'giftcard';
 
 export type Camp = {
   name: string;
@@ -28,7 +28,7 @@ export type Camp = {
 };
 
 export type Formular = {
-  key: keyof typeof FORMSPARK_IDS;
+  key: FormKey;
   subject: string; // subiectul emailului
   campuri: Camp[];
   submit: string;
