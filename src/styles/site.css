@@ -13,3 +13,72 @@
 .kb-form-notice.kb-form-error-msg {
   width: auto;
 }
+
+/* ---------------------------------------------------------------------------
+   Heading-uri semantice (accesibilitate): câteva „eyebrow”-uri și subtitluri
+   din blocurile Kadence erau h4/h5/h6 puse direct după h2. Le-am schimbat
+   tag-ul (p/h3/h4) și pinuim aici EXACT tipografia tag-ului original, ca
+   aspectul să rămână identic cu site-ul live.
+   --------------------------------------------------------------------------- */
+/* fost h6 (eyebrow coral, uppercase) */
+.single-content p.kt-adv-heading604_772467-15,
+.single-content p.kt-adv-heading604_ea0a53-c3 {
+  font-family: var(--global-heading-font-family);
+  font-style: normal;
+  font-weight: normal;
+  font-size: 17px;
+  line-height: 1.2;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: var(--global-palette1);
+  margin-top: 0;
+  margin-bottom: 0.5em;
+}
+/* fost h5 */
+.single-content p.kt-adv-heading604_cc3f31-49,
+.single-content h3.kt-blocks-info-box-title.a-fost-h5 {
+  font-family: var(--global-heading-font-family);
+  font-style: normal;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.3px;
+  color: var(--global-palette5);
+}
+.single-content p.kt-adv-heading604_cc3f31-49 {
+  margin-top: 0;
+  margin-bottom: 0.5em;
+}
+/* fost h4 */
+.single-content h3.kt-adv-heading604_29fc56-bf,
+.single-content h3.kt-adv-heading604_83afee-5e,
+.single-content h3.kt-blocks-info-box-title.a-fost-h4 {
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: normal;
+  color: var(--global-palette3);
+}
+/* fost h5 („Zile speciale”) */
+.single-content h4.kt-adv-heading604_0928f8-cf {
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.3px;
+  color: var(--global-palette5);
+}
+/* elementul de după un fost heading păstrează margin-top: 0 (regula temei h*+*) */
+.single-content p.kt-adv-heading604_772467-15 + *,
+.single-content p.kt-adv-heading604_ea0a53-c3 + *,
+.single-content p.kt-adv-heading604_cc3f31-49 + * {
+  margin-top: 0;
+}
+/* footer: „Papusi personalizate.” era h5 */
+.site-footer .footer-tagline {
+  font-family: var(--global-heading-font-family);
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.3px;
+  margin: 0;
+}

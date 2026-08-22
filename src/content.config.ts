@@ -50,11 +50,4 @@ const sesiuni = defineCollection({
   }),
 });
 
-const pagini = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/pagini' }),
-  schema: z.object({
-    title: z.string(),
-  }),
-});
-
-export const collections = { produse, ateliere, sesiuni, pagini };
+export const collections = { produse, ateliere, sesiuni };

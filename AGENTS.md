@@ -22,7 +22,7 @@ Site de prezentare pentru păpuși handmade — fără magazin, fără login. Li
 **Faza 2 (Astro) — homepage gata, replică fidelă verificată vizual pe localhost vs. live.**
 
 Construit:
-- Content collections (`src/content.config.ts`): `produse` (38, frontmatter `categories: []`), `ateliere` (9 descrieri), `sesiuni` (sesiuni programate pentru homepage, câmpuri: titlu/descriere/data/locatie/interval/vizibil), `pagini` (goală încă)
+- Content collections: `produse` (38, frontmatter `categories: []`), `ateliere` (9 descrieri), `sesiuni` (sesiuni programate pentru homepage, câmpuri: titlu/descriere/data/locatie/interval/vizibil), `pagini` (goală încă)
 - `src/layouts/BaseLayout.astro` + Header/Footer/MobileDrawer — markup Kadence 1:1, meniu din `src/data/nav.ts`
 - Homepage (`src/pages/index.astro`) din 6 componente în `src/components/home/`: Hero, Despre, Decoratiuni, Clienti, Pasi, Ateliere — markup-ul original Kadence refolosit ca atare, cu URL-uri locale
 - Secțiunea **Ateliere e dinamică**: afișează sesiunile din colecția `sesiuni` cu `vizibil: true` și data ≥ azi (filtrare la build!), sortate cronologic; fallback când nu e nimic programat

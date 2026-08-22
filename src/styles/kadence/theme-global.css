@@ -102,7 +102,7 @@ button:hover, button:focus, button:active, .button:hover, .button:focus, .button
 #colophon .footer-navigation .footer-menu-container > ul li a:hover{color:var(--global-palette-highlight);}
 #colophon .footer-navigation .footer-menu-container > ul li.current-menu-item > a{color:var(--global-palette3);}
 body.page .content-bg, body.content-style-unboxed.page .site{background:#7d2d2d;}
-.page-hero-section .entry-hero-container-inner{background-image:url('http://kits.themecy.com/memberships-1/wp-content/uploads/sites/17/2021/10/pexels-cottonbro-3737581.jpg');background-repeat:no-repeat;background-position:49% 41%;background-size:cover;}
+.page-hero-section .entry-hero-container-inner{background-repeat:no-repeat;background-position:49% 41%;background-size:cover;}
 .entry-hero.page-hero-section .entry-header{min-height:240px;}
 .page-hero-section .hero-section-overlay{background:var(--global-palette8);}
 @media all and (max-width: 1024px){.entry-hero.page-hero-section .entry-header{min-height:180px;}}
@@ -111,7 +111,7 @@ body.single .entry-related{background:var(--global-palette7);}
 .entry-hero.post-hero-section .entry-header{min-height:340px;}
 .post-hero-section .hero-section-overlay{background:rgba(249,245,242,0.85);}
 @media all and (max-width: 1024px){.entry-hero.post-hero-section .entry-header{min-height:300px;}}
-.post-archive-hero-section .entry-hero-container-inner{background-image:url('http://kits.themecy.com/memberships-1/wp-content/uploads/sites/17/2021/10/pexels-karolina-grabowska-4210373.jpg');background-repeat:no-repeat;background-position:36% 51%;background-size:cover;}
+.post-archive-hero-section .entry-hero-container-inner{background-repeat:no-repeat;background-position:36% 51%;background-size:cover;}
 .entry-hero.post-archive-hero-section .entry-header{min-height:240px;}
 .post-archive-hero-section .hero-section-overlay{background:rgba(249,245,242,0.85);}
 @media all and (max-width: 1024px){.entry-hero.post-archive-hero-section .entry-header{min-height:180px;}}
