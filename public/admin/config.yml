@@ -3,7 +3,7 @@
 # Productie: schimba backend-ul pe repo-ul GitHub real inainte de lansare.
 backend:
   name: github
-  repo: SETEAZA/dollflowersro # TODO: user/repo real la publicare
+  repo: arosianu13/Dollflowersro
   branch: main
 
 local_backend: true
