@@ -82,3 +82,9 @@
   letter-spacing: -0.3px;
   margin: 0;
 }
+
+/* Galeria „despre” de pe homepage: legenda era afișată de două ori
+   (figcaption + pill-ul alb Kadence) și pe site-ul vechi; păstrăm doar pill-ul. */
+.kb-row-layout-id604_79136a-ca figure.aligncenter > figcaption {
+  visibility: hidden; /* păstrăm spațiul, ca pill-ul să rămână sub imagine */
+}
