@@ -1,43 +1,17 @@
-# Astro Starter Kit: Minimal
+# dollflowers.ro
+
+Site-ul [dollflowers.ro](https://dollflowers.ro) — păpuși handmade, broșe și cadouri unicat. Site static (Astro 7 + Decap CMS), găzduit pe Cloudflare Pages; reconstruit în 2026 după fostul site WordPress, cu același design și aceleași URL-uri.
+
+- **Editare conținut** (produse, ateliere, sesiuni): https://dollflowers.ro/admin — vezi [docs/GHID-EDITARE.md](docs/GHID-EDITARE.md)
+- **Cum funcționează, unde e fiecare lucru, cum se modifică**: [docs/PREDARE.md](docs/PREDARE.md)
+- **Detalii tehnice pentru asistenți AI / dezvoltatori**: [CLAUDE.md](CLAUDE.md)
+
+## Dezvoltare locală
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # site-ul static în dist/
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Orice push pe `main` publică automat site-ul (build pe Cloudflare Pages, ~1–2 minute).
