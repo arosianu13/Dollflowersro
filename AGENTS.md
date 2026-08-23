@@ -54,6 +54,12 @@ Verificat unu-la-unu cu `extraction/`: toate cele 52 de URL-uri canonice (13 pag
 - `/feed/` și `/category/<slug>/feed/` sunt generate ca `index.xml` și servite prin rewrite 200 din `_redirects`
 - Nereplicate: `/wp-json/*`, oEmbed, `?s=` (căutare), comentariile WP („Leave a Reply” — nu existau comentarii), „related posts” Jetpack, caruselul Splide „Similar Posts” (acum grilă statică de 3).
 
+## Infrastructură după lansare (2026-08-23)
+
+- DNS pe Cloudflare; site-ul pe Cloudflare Pages (CNAME apex + www). Login `/admin` prin Worker-ul `decap-oauth` (cont Cloudflare arosianu13).
+- **Email `atelier@dollflowers.ro`: Cloudflare Email Routing** (MX route1/2/3.mx.cloudflare.net) → redirecționat către Gmail. Trimiterea „ca” adresa se face din Gmail (Send mail as + App Password); atunci SPF-ul trebuie să includă și `_spf.google.com`.
+- Hostingul vechi (Justhost, 173.254.29.134) nu mai servește nimic public; poate fi anulat după ce se salvează emailurile vechi din căsuța IMAP de acolo.
+
 ## Placeholder-e — toate completate la lansare (2026-08-23)
 
 1. **Web3Forms** — `src/data/forms.ts`: access key-ul real e setat (web3forms.com, primit pe email; un singur key pentru toate cele 3 formulare, destinatarul e adresa din cont). Până atunci formularele afișează mesajul de eroare la trimitere. Honeypot: checkbox-ul `botcheck` (nativ Web3Forms). Subiectul emailului = câmpul `subject`; câmpul `formular` (contact/inscriere/giftcard) și `pagina` apar în email. Endpoint: `https://api.web3forms.com/submit` (JSON, răspuns `{success:true}`).
