@@ -5,7 +5,11 @@ backend:
   name: github
   repo: arosianu13/Dollflowersro
   branch: main
+  # Proxy-ul OAuth (Cloudflare Worker din workers/decap-oauth). Completeaza URL-ul dupa deploy:
+  base_url: https://decap-oauth.COMPLETEAZA.workers.dev
+  auth_endpoint: auth
 
+# Doar pentru editare locala (npx decap-server). STERGE linia la lansare.
 local_backend: true
 
 locale: ro

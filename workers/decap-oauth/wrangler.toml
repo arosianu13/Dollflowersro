@@ -1,0 +1,8 @@
+name = "decap-oauth"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+# Variabile publice; secretul se seteaza cu: npx wrangler secret put GITHUB_CLIENT_SECRET
+[vars]
+GITHUB_CLIENT_ID = "COMPLETEAZA"
+ALLOWED_ORIGIN = "https://dollflowers.ro"
