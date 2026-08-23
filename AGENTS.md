@@ -7,11 +7,11 @@ Site de prezentare pentru păpuși handmade — fără magazin, fără login. Li
 
 - **Astro 7** (output static) — `npm run build` → `dist/`
 - **Decap CMS** la `/admin` (git-based; local: `npx decap-server` + `npm run dev`)
-- **Deploy: Cloudflare Pages** — NU s-a făcut încă; DNS se face manual la final
+- **Deploy: Cloudflare Pages** — LIVE pe https://dollflowers.ro din 2026-08-23 (repo `arosianu13/Dollflowersro`, build automat la push + cron zilnic). DNS pe Cloudflare.
 - **Formulare**: Web3Forms (fără backend), JS minimal în `public/js/forms.js`
 - JS de client doar strictul necesar: `public/js/kadence-navigation.min.js` (drawer mobil, din temă), `kt-accordion.min.js` (FAQ contact, din Kadence Blocks), `forms.js`
 
-## Starea proiectului (2026-08-22) — CONSTRUCȚIA E COMPLETĂ, urmează doar publicarea
+## Starea proiectului (2026-08-23) — PUBLICAT. Verificat pe live: pagini, feed-uri, sitemap, redirect-urile din `_redirects`, WebP.
 
 - **Faza 1 (extracție)** — completă, în `extraction/` (HTML brut, CSS, imagini originale, `DESIGN.md`, `NAVIGATION.md`, `MISSING.md`, scripturi `extract_content.py` / `migrate_content.py`).
 - **Faza 2** — homepage, replică fidelă verificată vizual vs. live.
@@ -54,9 +54,9 @@ Verificat unu-la-unu cu `extraction/`: toate cele 52 de URL-uri canonice (13 pag
 - `/feed/` și `/category/<slug>/feed/` sunt generate ca `index.xml` și servite prin rewrite 200 din `_redirects`
 - Nereplicate: `/wp-json/*`, oEmbed, `?s=` (căutare), comentariile WP („Leave a Reply” — nu existau comentarii), „related posts” Jetpack, caruselul Splide „Similar Posts” (acum grilă statică de 3).
 
-## Placeholder-e care așteaptă valori reale (înainte de lansare)
+## Placeholder-e — toate completate la lansare (2026-08-23)
 
-1. **Web3Forms** — `src/data/forms.ts`: `WEB3FORMS_ACCESS_KEY = 'WEB3FORMS_ACCESS_KEY_PLACEHOLDER'` → access key-ul real (web3forms.com, primit pe email; un singur key pentru toate cele 3 formulare, destinatarul e adresa din cont). Până atunci formularele afișează mesajul de eroare la trimitere. Honeypot: checkbox-ul `botcheck` (nativ Web3Forms). Subiectul emailului = câmpul `subject`; câmpul `formular` (contact/inscriere/giftcard) și `pagina` apar în email. Endpoint: `https://api.web3forms.com/submit` (JSON, răspuns `{success:true}`).
+1. **Web3Forms** — `src/data/forms.ts`: access key-ul real e setat (web3forms.com, primit pe email; un singur key pentru toate cele 3 formulare, destinatarul e adresa din cont). Până atunci formularele afișează mesajul de eroare la trimitere. Honeypot: checkbox-ul `botcheck` (nativ Web3Forms). Subiectul emailului = câmpul `subject`; câmpul `formular` (contact/inscriere/giftcard) și `pagina` apar în email. Endpoint: `https://api.web3forms.com/submit` (JSON, răspuns `{success:true}`).
 2. **Decap / GitHub** — `public/admin/config.yml`: `repo: SETEAZA/dollflowersro` → repo-ul real; pe Cloudflare Pages e nevoie de un OAuth proxy pentru backend-ul GitHub (ex. un Worker `decap-oauth`) sau de trecerea la alt backend. `local_backend: true` trebuie scos/ignorat în producție.
 3. **Deploy hook** — secretul GitHub `CLOUDFLARE_DEPLOY_HOOK_URL` (vezi comentariul din workflow).
 
