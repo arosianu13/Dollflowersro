@@ -5,11 +5,17 @@ categories:
   - brose
 cover: /uploads/cms/brosa-craciun-1.jpg
 ---
+
+
+
+
+![](/uploads/cms/brosa-craciun-1.jpg)
+
+
+
 E întruchiparea Crăciunului clasic, ce să mai...Și o să scoată din anonimat orice palton sau pulover, asta garantez.
 
 Miss Clasic Christmas este lucrată manual, fără forme de turnare și, evident, unicat. 
-
-
 
 Caracteristici tehnice:
 
